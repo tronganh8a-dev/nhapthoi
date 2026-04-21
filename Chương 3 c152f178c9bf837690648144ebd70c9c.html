@@ -1,0 +1,745 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Chương 3</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="c152f178-c9bf-8376-9064-8144ebd70c9c" class="page sans"><header><h1 class="page-title" dir="auto">Chương 3</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><strong>3.1. Các loại hình thi công xây dựng</strong></summary><div class="indented"><div style="display:contents" dir="auto"><blockquote id="3462f178-c9bf-803e-a874-c6a4dffe0bb8" class="">・ 建設工事は３つに分類される<br/>Công trình xây dựng được chia thành 3 loại<br/>・ 土木工事 — 自然を対象（山・川・海）<br/>Công trình hạ tầng — làm ngoài thiên nhiên như núi, sông, biển<br/>・ 建築工事 — 建物を建てる工事<br/>Công trình xây dựng — xây nhà cửa<br/>・ ライフライン・設備工事 — 電気・水道・ガスなどの工事<br/>Công trình thiết bị — lắp đặt điện, nước, gas</blockquote></div><div style="display:contents" dir="auto"><ul id="3cc2f178-c9bf-8265-9954-81c8d146fd23" class="toggle"><li><details open=""><summary><strong>3.1.1. Thi công hạ tầng kỹ thuật 土木工事</strong></summary><div style="display:contents" dir="auto"><ul id="b8a2f178-c9bf-8321-b065-817a4adba9b5" class="toggle"><li><details open=""><summary><strong>Thi công đập ダム工事</strong></summary><div style="display:contents" dir="ltr"><figure id="3462f178-c9bf-802b-a875-f2be90ba828f" class="image"><a href="Ch%C6%B0%C6%A1ng%203/Screenshot_2026-04-18_at_14.51.39.png"><img style="width:192px" src="Ch%C6%B0%C6%A1ng%203/Screenshot_2026-04-18_at_14.51.39.png"/></a></figure></div><div style="display:contents" dir="ltr"><table id="3462f178-c9bf-80d6-a6aa-d216c50037a4" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="3462f178-c9bf-8025-b5b2-d86bf9fda532"><th id="xc:S" class="simple-table-header-color simple-table-header">Từ vựng</th><th id="Ptsb" class="simple-table-header-color simple-table-header">Phiên âm</th><th id="}{Y@" class="simple-table-header-color simple-table-header">Nghĩa</th><th id="PK=m" class="simple-table-header-color simple-table-header">Ghi chú</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="3462f178-c9bf-80d4-b211-fa42856ef774"><td id="xc:S" class="">ダム</td><td id="Ptsb" class="">—</td><td id="}{Y@" class="">Đập</td><td id="PK=m" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="3462f178-c9bf-80df-a68e-d512c16a5e0f"><td id="xc:S" class="">河川</td><td id="Ptsb" class="">かせん</td><td id="}{Y@" class="">Sông</td><td id="PK=m" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="3462f178-c9bf-805a-b815-c41d34a6bba2"><td id="xc:S" class="">水量</td><td id="Ptsb" class="">すいりょう</td><td id="}{Y@" class="">Lượng nước</td><td id="PK=m" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="3462f178-c9bf-8071-9b00-db4d4371aa6d"><td id="xc:S" class="">調整</td><td id="Ptsb" class="">ちょうせい</td><td id="}{Y@" class="">Điều chỉnh</td><td id="PK=m" class="">Từ khóa</td></tr></div><div style="display:contents" dir="ltr"><tr id="3462f178-c9bf-809d-930f-e6cd8024b7d2"><td id="xc:S" class="">目的</td><td id="Ptsb" class="">もくてき</td><td id="}{Y@" class="">Mục đích</td><td id="PK=m" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="3462f178-c9bf-8055-be25-dc916c1eb862"><td id="xc:S" class="">治水</td><td id="Ptsb" class="">ちすい</td><td id="}{Y@" class="">Kiểm soát lũ</td><td id="PK=m" class="">Rất quan trọng</td></tr></div><div style="display:contents" dir="ltr"><tr id="3462f178-c9bf-802e-a8b0-c81b1982beb1"><td id="xc:S" class="">利水</td><td id="Ptsb" class="">りすい</td><td id="}{Y@" class="">Sử dụng nước</td><td id="PK=m" class="">Rất quan trọng</td></tr></div><div style="display:contents" dir="ltr"><tr id="3462f178-c9bf-801b-917a-e28f3cfb3ef2"><td id="xc:S" class="">水害</td><td id="Ptsb" class="">すいがい</td><td id="}{Y@" class="">Thiệt hại do nước</td><td id="PK=m" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="3462f178-c9bf-80f1-84d6-cf813651d9d0"><td id="xc:S" class="">大雨</td><td id="Ptsb" class="">おおあめ</td><td id="}{Y@" class="">Mưa lớn</td><td id="PK=m" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="3462f178-c9bf-8033-b4a2-fd3c2c0ba465"><td id="xc:S" class="">あふれる</td><td id="Ptsb" class="">—</td><td id="}{Y@" class="">Tràn</td><td id="PK=m" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="3462f178-c9bf-805c-9478-fe121db9e4fd"><td id="xc:S" class="">農業</td><td id="Ptsb" class="">のうぎょう</td><td id="}{Y@" class="">Nông nghiệp</td><td id="PK=m" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="3462f178-c9bf-8083-9b8e-d753da62eaf7"><td id="xc:S" class="">工業</td><td id="Ptsb" class="">こうぎょう</td><td id="}{Y@" class="">Công nghiệp</td><td id="PK=m" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="3462f178-c9bf-80b2-931b-fb5d6fac48ab"><td id="xc:S" class="">水力発電</td><td id="Ptsb" class="">す</td><td id="}{Y@" class=""></td><td id="PK=m" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="3462f178-c9bf-8007-9bcc-e46c3909fbb6"><td id="xc:S" class=""></td><td id="Ptsb" class=""></td><td id="}{Y@" class=""></td><td id="PK=m" class=""></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8001-840f-e5bd29edf35d" class="">ダムは、河川（かせん）に流（なが）れる<span style="border-bottom:0.05em solid">水（みず）</span>の量（りょう）を調整（ちょうせい）するために作（つく）られます。<br/>Đập được xây để điều chỉnh lượng nước chảy trong sông</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80f4-a307-d88bba5cc898" class="">ダムの目的（もくてき）は、「治水（ちすい）」と「利水（りすい）」の２つです。<br/>Đập có 2 mục đích là chống lũ và sử dụng nước</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80f7-8220-e8ab94d26206" class="">治水（ちすい）では、大雨（おおあめ）のときに水（みず）をためて、川（かわ）の水（みず）があふれるのを防（ふせ）ぎます。<br/>Chống lũ: tích nước để ngăn nước tràn</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8042-a14c-f04aad3d3f6e" class="">水害（すいがい）を防（ふせ）ぐ役割（やくわり）があります。<br/>Ngăn thiệt hại do lũ</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-801b-af8e-e94f39f4594c" class="">利水（りすい）では、農業（のうぎょう）や工業（こうぎょう）で水（みず）を安定（あんてい）して使（つか）うことができます。<br/>Sử dụng nước cho nông nghiệp, công nghiệp</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8030-8740-e3e6b187fe67" class="">水量（すいりょう）を調整（ちょうせい）する役割（やくわり）があります。<br/>Có vai trò điều chỉnh lượng nước</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8044-a9b6-dc9bb4f0064f" class="">同時（どうじ）に水力発電（すいりょくはつでん）も行（おこな）います。<br/>Đồng thời dùng để phát điện</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8013-aa37-cb642763c183" class="">ダム工事（こうじ）は大規模（だいきぼ）な工事（こうじ）です。<br/>Thi công đập là công trình lớn</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8065-aac1-d1a841fc39de" class="">ダム本体（ほんたい）の工事（こうじ）の前（まえ）に、川（かわ）の流（なが）れを変（か）える工事（こうじ）などを行（おこな）います。<br/>Trước khi xây phải đổi dòng chảy</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-804a-99b5-ff38546f6943" class="">大型（おおがた）の建設機械（けんせつきかい）が使（つか）われます。<br/>Dùng máy lớn</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8041-945f-d3ea24664ffa" class=""><strong><span style="border-bottom:0.05em solid">③ ĐIỂM NHỚ NHANH (CÓ PHIÊN ÂM)</span></strong></p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8055-b94d-ccdd385089de" class="">治水（ちすい）＝水（みず）をためる → 洪水（こうずい）を防（ふせ）ぐ<br/>Chống lũ = giữ nước</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-808e-b3bc-e1954d08b4fe" class="">利水（りすい）＝水（みず）を使（つか）う → 農業（のうぎょう）・工業（こうぎょう）<br/>Sử dụng nước</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80ac-bfcf-d61f6564edc2" class=""><strong><span style="border-bottom:0.05em solid">④ CÂU HỎI (FULL PHIÊN ÂM)<br/></span></strong>第1問</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8005-8d2d-db597abed8c5" class="">ダムの<span style="border-bottom:0.05em solid">目的（もくてき）</span>はどれですか。<br/>（だむのもくてきはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80f9-9a66-d1215c1ca428" class="">１．道路（どうろ）を作（つく）る<br/><mark class="highlight-red">２．治水（ちすい）と利水（りすい）<br/></mark>３．建物（たてもの）を作（つく）る<br/>４．電気（でんき）だけを作（つく）る</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8027-ad7c-eee49007f6d4" class="">こたえ：２</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80c2-94ec-fc59171b7ed9" class="">第2問</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8033-a039-c1fbff8abda6" class="">治水（ちすい）の説明（せつめい）はどれですか。<br/>（ちすいのせつめいはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8034-873a-f6bf67dbe71d" class="">１．水（みず）を使（つか）う<br/>２．水（みず）をためて洪水（こうずい）を防（ふせ）ぐ<br/>３．電気（でんき）を作（つく）る<br/>４．橋（はし）を作（つく）る</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80f9-8653-df0fb3a06562" class="">こたえ：２</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80bd-b0a2-e073c7855f8b" class="">第3問</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-805d-b0ea-c6ca94b04401" class="">利水（りすい）の説明（せつめい）はどれですか。<br/>（りすいのせつめいはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8021-813b-fb81f5663092" class="">１．水（みず）を止（と）める<br/>２．水（みず）を捨（す）てる<br/>３．水（みず）を使（つか）う<br/>４．水（みず）を燃（も）やす</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80a5-9542-f2977bbd3309" class="">こたえ：３</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="e2c2f178-c9bf-83f2-913b-81334f0a398f" class="toggle"><li><details open=""><summary><strong>Thi công liên quan tới sông ngòi / bờ biển 河川・海岸工事</strong></summary><div style="display:contents" dir="auto"><p id="3462f178-c9bf-800c-a5ae-f5dd872945f6" class=""><mark class="highlight-pink"><strong>① Từ vựng<br/></strong></mark>河川（かせん）: sông<br/>海岸（かいがん）: bờ biển<br/>工事（こうじ）: thi công<br/>災害（さいがい）: thiên tai<br/>財産（ざいさん）: tài sản<br/>守る（まもる）: bảo vệ<br/>防波堤（ぼうはてい）: đê chắn sóng<br/>防潮堤（ぼうちょうてい）: đê ngăn triều<br/>護岸（ごがん）: kè bờ sông<br/>堤防（ていぼう）: đê<br/>水路（すいろ）: kênh nước<br/>自然環境（しぜんかんきょう）: môi trường tự nhiên<br/>保全（ほぜん）: bảo tồn<br/>創出（そうしゅつ）: tạo ra<br/>動植物（どうしょくぶつ）: động thực vật<br/>配慮（はいりょ）: chú ý, quan tâm</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-804b-9f69-efbdf1127a10" class=""><mark class="highlight-red"><strong>② Tóm tắt nội dung<br/>・</strong></mark>河川（かせん）や海（うみ）に対（たい）する各種（かくしゅ）の工事（こうじ）である<br/>Là các công trình liên quan đến sông và biển<br/>・人（ひと）や財産（ざいさん）を災害（さいがい）から守（まも）る工事（こうじ）である<br/>Bảo vệ con người và tài sản khỏi thiên tai<br/>・防波堤（ぼうはてい）・防潮堤（ぼうちょうてい）・護岸（ごがん）・堤防（ていぼう）・水路（すいろ）などを作（つく）る<br/>Xây đê chắn sóng, đê ngăn triều, kè sông, đê, kênh nước<br/>・自然環境（しぜんかんきょう）を保全（ほぜん）する工事（こうじ）でもある<br/>Đồng thời là công trình bảo vệ môi trường tự nhiên<br/>動植物（どうしょくぶつ）に配慮（はいりょ）した環境（かんきょう）を創出（そうしゅつ）する<br/>Tạo môi trường phù hợp với động thực vật</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80fe-aebb-caa02c882d77" class=""><mark class="highlight-pink"><strong><span style="border-bottom:0.05em solid">③ Điểm cần lưu ý<br/></span></strong></mark>Đây là công trình:<br/>→ bảo vệ khỏi thiên tai</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8046-9e06-f0cb2c008580" class="">Nhóm từ bắt buộc nhớ:</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8089-a7f4-f19784f5737a" class="">防波堤<br/>防潮堤<br/>護岸<br/>堤防<br/>水路</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-805a-a1a6-fd5d8a449ba9" class="">Phân biệt:</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80cd-bf8e-cc80d779acc9" class="">防波堤 → sóng<br/>防潮堤 → thủy triều<br/>堤防 → nước sông</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-800a-82b4-e260f849622a" class="">Bẫy hay ra:<br/>nhầm 防波堤 và 防潮堤</p></div><div style="display:contents" dir="ltr"><figure id="3462f178-c9bf-80e1-9e97-e57377ece91b" class="image"><a href="Ch%C6%B0%C6%A1ng%203/Screenshot_2026-04-18_at_15.09.53.png"><img style="width:589.984375px" src="Ch%C6%B0%C6%A1ng%203/Screenshot_2026-04-18_at_15.09.53.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80f4-9d96-ce28aeff6997" class=""><mark class="highlight-pink"><strong>④ Câu hỏi</strong></mark><strong><br/></strong>第1問</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8033-baf0-db01846c38ea" class="">河川・海岸工事の目的はどれですか。<br/>（かせん・かいがんこうじのもくてきはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-804c-b50b-f292ca11a4bb" class="">１．建物（たてもの）を作る（つくる）<br/>２．人（ひと）や財産（ざいさん）を守る（まもる）<br/>３．電気（でんき）を作る（つくる）<br/>４．家具（かぐ）を作る（つくる）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8023-abc6-d8496609e5c5" class="">こたえ：２</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80f7-98ca-d95b12983f20" class="">第2問</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80cb-a1a1-db2b68a0bf0d" class="">防波堤の役割はどれですか。<br/>（ぼうはていのやくわりはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80f2-a12f-f6c416d4fd70" class="">１．水（みず）を飲む（のむ）<br/>２．波（なみ）を防ぐ（ふせぐ）<br/>３．電気（でんき）を流す（ながす）<br/>４．橋（はし）を作る（つくる）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8064-a5c5-f15e1d13ef30" class="">こたえ：２</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8032-be10-f667cb79ee39" class="">第3問</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80bc-af3f-dbd146087f90" class="">防潮堤の役割はどれですか。<br/>（ぼうちょうていのやくわりはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80ea-889b-fc139591e607" class="">１．波（なみ）を止める（とめる）<br/>２．潮（しお）を防ぐ（ふせぐ）<br/>３．山（やま）を削る（けずる）<br/>４．電気（でんき）を作る（つくる）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-809c-891d-f2f6b16af1d1" class="">こたえ：２</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8034-98c7-ebfbec801d23" class="">第4問</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8080-966f-f302ead48d0f" class="">護岸の説明はどれですか。<br/>（ごがんのせつめいはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80b7-b8c0-fccfe85da862" class="">１．海（うみ）を止める（とめる）<br/>２．川（かわ）の岸（きし）を守る（まもる）<br/>３．空（そら）を飛ぶ（とぶ）<br/>４．建物（たてもの）を作る（つくる）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80ce-b164-c302d37d2b31" class="">こたえ：２</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80ea-8f02-c5aa195abfd0" class="">第5問</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8000-81d0-ccb33e1b382c" class="">次のうち、河川工事はどれですか。<br/>（つぎのうち、かせんこうじはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8019-aa96-eec5aa809749" class="">１．水路（すいろ）<br/>２．屋根（やね）<br/>３．窓（まど）<br/>４．机（つくえ）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8062-b3a0-ed0b1eda2d64" class="">こたえ：１</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="1b32f178-c9bf-82d4-ac92-813ac48b0cf9" class="toggle"><li><details open=""><summary><strong>Thi công đường bộ 道路工事</strong></summary><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8075-b444-e85fef63494c" class=""><mark class="highlight-pink"><strong>① Từ vựng<br/></strong></mark>道路（どうろ）: đường<br/>工事（こうじ）: thi công<br/>通行（つうこう）: lưu thông<br/>高速道路（こうそくどうろ）: đường cao tốc<br/>国道（こくどう）: quốc lộ<br/>都道府県道（とどうふけんどう）: đường tỉnh<br/>市町村道（しちょうそんどう）: đường địa phương<br/>農業用（のうぎょうよう）: dùng cho nông nghiệp<br/>林業用（りんぎょうよう）: dùng cho lâm nghiệp<br/>舗装（ほそう）: lát đường<br/>表面（ひょうめん）: bề mặt<br/>アスファルト: nhựa đường<br/>セメント: xi măng<br/>標識（ひょうしき）: biển báo<br/>標示（ひょうじ）: vạch kẻ đường<br/>信号（しんごう）: đèn giao thông<br/>外灯（がいとう）: đèn đường<br/>電気工事（でんきこうじ）: công trình điện<br/>造園工事（ぞうえんこうじ）: công trình cảnh quan<br/>煉瓦（れんが）: gạch<br/>ブロック: block<br/>歩道（ほどう）: vỉa hè<br/>路面（ろめん）: mặt đường<br/>白線（はくせん）: vạch trắng<br/>修理（しゅうり）: sửa chữa<br/>古い（ふるい）: cũ<br/><mark class="highlight-pink"><strong>② Tóm tắt nội dung<br/></strong></mark>人（ひと）や車（くるま）が通行（つうこう）するための道路（どうろ）を作（つく）る工事（こうじ）である<br/>Là công trình xây dựng đường cho người và xe lưu thông<br/>道路（どうろ）には高速道路（こうそくどうろ）・国道（こくどう）・都道府県道（とどうふけんどう）・市町村道（しちょうそんどう）などがある<br/>Có nhiều loại đường như cao tốc, quốc lộ, đường tỉnh, đường địa phương<br/>農業用（のうぎょうよう）や林業用（りんぎょうよう）の道路（どうろ）もある<br/>Có cả đường phục vụ nông nghiệp và lâm nghiệp<br/>アスファルトやセメントで表面（ひょうめん）を舗装（ほそう）する<br/>Lát mặt đường bằng nhựa đường hoặc xi măng<br/>舗装（ほそう）だけでなく、さまざまな工事（こうじ）を行（おこな）う<br/>Không chỉ lát đường mà còn nhiều công việc khác<br/>標識（ひょうしき）・標示（ひょうじ）・信号（しんごう）・外灯（がいとう）を設置（せっち）する<br/>Lắp biển báo, vạch kẻ, đèn giao thông, đèn đường<br/>電気工事（でんきこうじ）や造園工事（ぞうえんこうじ）も行（おこな）う<br/>Có cả công trình điện và cảnh quan<br/>歩道（ほどう）や白線（はくせん）を作（つく）る<br/>Làm vỉa hè và kẻ vạch đường<br/>古（ふる）くなった道路（どうろ）を直（なお）す工事（こうじ）も多（おお）い<br/>Có nhiều công trình sửa chữa đường cũ<br/><mark class="highlight-pink"><strong><span style="border-bottom:0.05em solid">③ Điểm cần lưu ý<br/></span></strong></mark>Đây là công trình:<br/>→ phục vụ giao thông<br/>Không chỉ là “làm đường”<br/>→ còn có điện, biển báo, cảnh quan</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8090-8907-c3f6eddf5277" class="">Nhóm từ hay ra:</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-808c-8696-d3d56fbde8ea" class="">標識<br/>標示<br/>信号<br/>外灯</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8022-bd05-d1b5b1de1c58" class="">Bẫy:<br/>→ nghĩ chỉ có 舗装<br/><mark class="highlight-red"><strong>④ Câu hỏi</strong></mark></p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8056-869f-d56d49a61eed" class="">第1問<br/>道路工事の目的はどれですか。<br/>（どうろこうじのもくてきはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8014-b31e-dbc37f2287f0" class=""><strong><span style="border-bottom:0.05em solid">１．人（ひと）や車（くるま）が通行（つうこう）するための道路（どうろ）を作（つく）る<br/></span></strong>２．水（みず）をためる<br/>３．電気（でんき）を作（つく）る<br/>４．建物（たてもの）を壊（こわ）す</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-804c-a6bf-edbe15967b03" class="">こたえ：１</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80ff-8d9f-de30ae2df77b" class="">第2問<br/>道路の種類はどれですか。<br/>（どうろのしゅるいはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80ef-9fc7-cf7782621758" class="">１．高速道路（こうそくどうろ）<br/>２．屋根（やね）<br/>３．机（つくえ）<br/>４．窓（まど）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80aa-a999-c140121547b8" class="">こたえ：１</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-800d-a07b-c1b9dc92cefb" class="">第3問<br/>舗装とは何ですか。<br/>（ほそうとはなんですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80a4-8976-c4782c61afe0" class="">１．道路（どうろ）の表面（ひょうめん）を作（つく）ること<br/>２．橋（はし）を作（つく）ること<br/>３．水（みず）を止（と）めること<br/>４．建物（たてもの）を作（つく）ること</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80e9-8c9f-f8c916fd784f" class="">こたえ：１</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8046-90ff-c946f9e3ec95" class="">第4問<br/>道路工事に含まれるものはどれですか。<br/>（どうろこうじにふくまれるものはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8021-bb56-efd97564a3af" class="">１．標識（ひょうしき）の設置（せっち）<br/>２．家具（かぐ）の設置（せっち）<br/>３．料理（りょうり）<br/>４．掃除（そうじ）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8046-81e5-c36eb36625ad" class="">こたえ：１</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8046-97e0-e3ffda4a48c6" class="">第5問<br/>次のうち正しいものはどれですか。<br/>（つぎのうちただしいものはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8038-91f1-c851af075110" class="">１．道路工事は舗装だけである<br/>２．道路工事はさまざまな工事を含む<br/>３．道路工事は電気だけである<br/>４．道路工事は建物だけである</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8011-b4fb-d84136f527df" class="">こたえ：２</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="3a32f178-c9bf-83c8-b7f1-81ae58040d87" class="toggle"><li><details open=""><summary><strong>Thi công đường hầm トンネル工事</strong></summary><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8060-b6cb-f1c1528374df" class=""><mark class="highlight-red"><strong>① Từ vựng<br/></strong></mark>トンネル: đường hầm<br/>鉄道（てつどう）: đường sắt<br/>道路（どうろ）: đường bộ<br/>水路（すいろ）: đường nước<br/>種類（しゅるい）: loại<br/>施工法（せこうほう）: phương pháp thi công<br/>掘削（くっさく）: đào<br/>地質条件（ちしつじょうけん）: điều kiện địa chất<br/>選定（せんてい）: lựa chọn<br/>山岳トンネル（さんがくトンネル）: hầm xuyên núi<br/>開削トンネル（かいさくトンネル）: hầm đào lộ thiên<br/>シールドトンネル: hầm khiên<br/>推進トンネル（すいしんトンネル）: hầm khoan kích<br/><mark class="highlight-red"><strong>② Tóm tắt nội dung<br/></strong></mark>トンネルは鉄道（てつどう）・道路（どうろ）・水路（すいろ）などのインフラ設備（せつび）に使（つか）われる<br/>Đường hầm dùng cho đường sắt, đường bộ, đường nước<br/>トンネルにはいろいろな種類（しゅるい）と施工法（せこうほう）がある<br/>Có nhiều loại và phương pháp thi công<br/>掘削（くっさく）する地質条件（ちしつじょうけん）に応（おう）じて施工法（せこうほう）を選定（せんてい）する<br/>Chọn phương pháp thi công theo điều kiện đất</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8016-91a9-e6f8b097117b" class="">第1問<br/>トンネルの用途はどれですか。<br/>（とんねるのようとはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8066-8970-e885bb37fe8d" class="">１．鉄道（てつどう）や道路（どうろ）に使（つか）う<br/>２．家具（かぐ）を作（つく）る<br/>３．水（みず）を飲（の）む<br/>４．電気（でんき）を作（つく）る</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80f0-ac64-fded6e492287" class="">こたえ：１</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80e9-8628-e2183d3789cb" class="">第2問<br/>トンネルの施工法は何によって決（き）まりますか。<br/>（とんねるのせこうほうはなにによってきまりますか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-806d-9ad3-c8201b6884b7" class="">１．色（いろ）<br/>２．地質条件（ちしつじょうけん）<br/>３．時間（じかん）<br/>４．天気（てんき）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8008-8a09-cd5d5e123001" class="">こたえ：２</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="69f2f178-c9bf-8311-8c97-817b31488424" class="toggle"><li><details open=""><summary><strong>①Đường hầm xuyên núi 山岳トンネル （さんがく）</strong></summary><div style="display:contents" dir="auto"><p id="3462f178-c9bf-806a-a4ae-fd840e7cfdfc" class=""><mark class="highlight-pink"><strong><span style="border-bottom:0.05em solid">① Từ vựng<br/></span></strong></mark>山岳（さんがく）: núi<br/>硬岩（こうがん）: đá cứng<br/>掘削（くっさく）: đào<br/>発破（はっぱ）: nổ mìn<br/>掘削機械（くっさくきかい）: máy đào<br/>掘削面（くっさくめん）: mặt đào<br/>吹付けコンクリート（ふきつけコンクリート）: bê tông phun<br/>鋼製支保工（こうせいしほこう）: giàn chống thép<br/>ロックボルト: bu lông neo đá<br/>設置（せっち）: lắp đặt<br/>支える（ささえる）: chống đỡ<br/>NATM（ナトム）: phương pháp NATM</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80df-946b-e6b9937f2277" class=""><mark class="highlight-red"><strong><span style="border-bottom:0.05em solid">② Tóm tắt nội dung<br/></span></strong></mark>山岳トンネル（さんがくトンネル）は山岳部（さんがくぶ）の硬岩（こうがん）を掘削（くっさく）するトンネルである<br/>Là hầm đào trong núi đá cứng<br/>発破（はっぱ）や掘削機械（くっさくきかい）によって掘削（くっさく）する<br/>Đào bằng nổ mìn hoặc máy<br/>掘削面（くっさくめん）に吹付けコンクリート（ふきつけコンクリート）を行（おこな）う<br/>Phun bê tông lên mặt đào<br/>鋼製支保工（こうせいしほこう）やロックボルトを設置（せっち）して支（ささ）える<br/>Lắp khung thép và bu lông để chống<br/>この工法（こうほう）をNATM（ナトム）という<br/>Phương pháp này gọi là NATM</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8025-b115-d7c92441556b" class=""><mark class="highlight-red"><strong><span style="border-bottom:0.05em solid">③ Điểm cần lưu ý</span></strong></mark></p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-809d-92a6-cf4fe679fc9c" class="">Keyword bắt buộc nhớ:</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80ca-917c-c3138a1f4b4a" class="">発破<br/>吹付けコンクリート<br/>鋼製支保工<br/>ロックボルト</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80e5-9041-f8995aa4fee1" class="">Nhận diện:</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-806f-9080-c389b4e668f9" class="">bê tông phun → tường màu xám bám sát đá<br/>giàn thép → khung cong trong hầm<br/>bolt → chấm đỏ trên tường</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-801f-af04-db83f154abe8" class="">Bẫy:</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8019-84c5-f046402e22fe" class="">NATM ≠ máy đào (シールド)<br/>→ NATM là chống đỡ sau khi đào</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80c5-b801-ec909669529e" class=""><mark class="highlight-pink"><strong><span style="border-bottom:0.05em solid">④ Câu hỏi</span></strong></mark></p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8078-973a-f6658f75bd26" class="">第1問<br/>山岳トンネルの特徴はどれですか。<br/>（さんがくとんねるのとくちょうはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80b0-a74e-f54a0c6cc865" class="">１．水（みず）の中（なか）で作（つく）る<br/>２．山（やま）の岩（いわ）を掘削（くっさく）する<br/>３．地面（じめん）の上（うえ）に作（つく）る<br/>４．木（き）を使（つか）う</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80a1-b460-cea8f14d5d01" class="">こたえ：２</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80ce-8287-e8bb381155ff" class="">第2問<br/>NATM工法とはどれですか。<br/>（なとむこうほうとはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8015-b048-f1d07e26d57f" class="">１．水（みず）を流（なが）す方法（ほうほう）<br/>２．掘削後（くっさくご）にコンクリートや支保工（しほこう）で支（ささ）える方法<br/>３．木（き）で作（つく）る方法<br/>４．電気（でんき）を作（つく）る方法</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8026-83fc-d1148cb7791f" class="">こたえ：２</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-804e-a5da-fe900f612210" class="">⑤ Câu hỏi nhận diện hình ảnh (CỰC QUAN TRỌNG)</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80d7-a83f-f1c374c00dac" class=""><strong>第3問<br/></strong>下（した）の写真（しゃしん）のように、トンネルの内側（うちがわ）に曲（ま）がった鉄（てつ）の枠（わく）を設置（せっち）するものはどれですか。</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80d8-be39-cb07617b8a60" class="">（したのしゃしんのように、とんねるのうちがわにまがったてつのわくをせっちするものはどれですか）</p></div><div style="display:contents" dir="ltr"><figure id="3462f178-c9bf-8048-b107-ea73dfd32db2" class="image"><a href="Ch%C6%B0%C6%A1ng%203/Screenshot_2026-04-18_at_15.23.09.png"><img style="width:336.9921875px" src="Ch%C6%B0%C6%A1ng%203/Screenshot_2026-04-18_at_15.23.09.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8074-807a-ff83030c074b" class="">１．鋼製支保工（こうせいしほこう）<br/>２．ロックボルト<br/>３．水路（すいろ）<br/>４．標識（ひょうしき）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-803b-8fb4-f86538858276" class="">こたえ：１</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80f1-a514-d15184521f48" class=""><strong>第4問<br/></strong>下（した）の写真（しゃしん）のように、トンネルの壁（かべ）に赤（あか）い印（しるし）があり、ボルトで固定（こてい）しているものはどれですか。</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80a7-a852-cc46196281fd" class="">（したのしゃしんのように、とんねるのかべにあかいしるしがあり、ぼるとでこていしているものはどれですか）</p></div><div style="display:contents" dir="ltr"><figure id="3462f178-c9bf-8048-9967-cf5b66869a96" class="image"><a href="Ch%C6%B0%C6%A1ng%203/Screenshot_2026-04-18_at_15.24.01.png"><img style="width:336.9921875px" src="Ch%C6%B0%C6%A1ng%203/Screenshot_2026-04-18_at_15.24.01.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8091-82f8-da926ec06e7c" class="">１．吹付けコンクリート（ふきつけコンクリート）<br/>２．ロックボルト<br/>３．橋（はし）<br/>４．道路（どうろ）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-800e-9659-f13ffdf9399f" class="">こたえ：２</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-803b-ad92-d5a3dc28cc9c" class="">第5問<br/>下（した）の写真（しゃしん）のように、トンネルの壁（かべ）にコンクリートを吹（ふ）き付（つ）ける作業（さぎょう）はどれですか。</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-802e-8680-d70dffbce538" class="">（したのしゃしんのように、とんねるのかべにこんくりーとをふきつけるさぎょうはどれですか）</p></div><div style="display:contents" dir="ltr"><figure id="3462f178-c9bf-802f-92e2-f15f42823e81" class="image"><a href="Ch%C6%B0%C6%A1ng%203/Screenshot_2026-04-18_at_15.24.37.png"><img style="width:409.9921875px" src="Ch%C6%B0%C6%A1ng%203/Screenshot_2026-04-18_at_15.24.37.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8023-99fa-d0b02d1bfa27" class="">１．舗装（ほそう）<br/>２．吹付けコンクリート（ふきつけコンクリート）<br/>３．塗装（とそう）<br/>４．解体（かいたい）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8056-bf31-dbc954af14a8" class="">こたえ：２</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="7482f178-c9bf-83fb-bf42-015ee39ac875" class="toggle"><li><details open=""><summary><strong>②Đường hầm lộ thiên 開削（かいさく）トンネル</strong></summary><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8029-b090-f193a49d637f" class=""><mark class="highlight-pink"><mark class="highlight-purple_background"><strong>① Từ vựng</strong></mark></mark><strong><br/></strong>開削（かいさく）: đào lộ thiên<br/>地表面（ちひょうめん）: bề mặt đất<br/>掘削（くっさく）: đào<br/>土留め（どどめ）: chống sạt đất<br/>支保工（しほこう）: kết cấu chống đỡ<br/>崩壊（ほうかい）: sập, sạt<br/>空間（くうかん）: không gian<br/>構築（こうちく）: xây dựng<br/>埋め戻す（うめもどす）: lấp lại<br/>部分（ぶぶん）: phần</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-802e-b9be-fd527003637b" class=""><mark class="highlight-pink"><strong>② Tóm tắt nội dung<br/></strong></mark>開削トンネル（かいさくトンネル）は地表面（ちひょうめん）から掘削（くっさく）する工法（こうほう）である<br/>Là phương pháp đào từ trên mặt đất xuống<br/>土留め（どどめ）支保工（しほこう）で地山（じやま）の崩壊（ほうかい）を防（ふせ）ぎながら掘削（くっさく）する<br/>Vừa đào vừa chống sạt bằng kết cấu chống<br/>掘削（くっさく）した空間（くうかん）にトンネルを構築（こうちく）する<br/>Xây hầm trong phần đã đào<br/>トンネル建設後（けんせつご）、上部（じょうぶ）を埋め戻（うめもど）す<br/>Sau đó lấp lại phần phía trên</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8053-8ad2-c776f5069360" class=""><mark class="highlight-pink"><strong>③ Điểm cần lưu ý</strong></mark></p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-802c-8188-c86789f33fb3" class="">Keyword:</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80b9-95b7-ff3585692bc9" class="">上から掘る<br/>埋め戻す</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8071-b919-ecc363018fa5" class="">Phân biệt cực quan trọng:</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8092-95e1-d8f362afe41d" class="">開削 → đào từ trên xuống<br/>山岳 → đào ngang trong núi</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8066-98d1-c2556b528dff" class="">Bẫy:</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-808c-b21e-d50724af2b83" class="">開削 ≠ シールド<br/>→ 開削 nhìn thấy từ trên</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8066-bf4c-ddd58f44f6e7" class=""><mark class="highlight-pink"><strong>④ Câu hỏi</strong></mark></p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8049-8a61-e0e8915e86e9" class="">第1問<br/>開削トンネルの特徴はどれですか。<br/>（かいさくとんねるのとくちょうはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-807c-b4f7-f43027000f31" class="">１．山（やま）の中（なか）を横（よこ）に掘（ほ）る<br/>２．地表面（ちひょうめん）から掘削（くっさく）する<br/>３．水（みず）の中（なか）で作（つく）る<br/>４．機械（きかい）だけで作（つく）る</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80a4-92c6-ff109c49680c" class="">こたえ：２</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-806d-b7ef-d28c83fb337d" class="">第2問<br/>開削工法の説明はどれですか。<br/>（かいさくこうほうのせつめいはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80e8-81f4-c6420311b6b3" class="">１．上（うえ）から掘（ほ）って、あとで埋め戻（うめもど）す<br/>２．横（よこ）に穴（あな）をあける<br/>３．水（みず）を止（と）める<br/>４．橋（はし）を作（つく）る</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-805e-84c0-efd6886cf5a6" class="">こたえ：１</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80cb-b38a-ecaf3c03baba" class="">第3問<br/>土留め支保工の役割はどれですか。<br/>（どどめしほこうのやくわりはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80f4-8834-fcc152597c31" class="">１．水（みず）を流（なが）す<br/>２．地面（じめん）の崩壊（ほうかい）を防（ふせ）ぐ<br/>３．電気（でんき）を作（つく）る<br/>４．道（みち）を作（つく）る</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-8013-9601-e1b72a9642fa" class="">こたえ：２</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="3ef2f178-c9bf-8261-b237-0172611f0d36" class="toggle"><li><details open=""><summary><strong>③Hầm khiên シールドトンネル</strong></summary><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80bc-bbc3-fc10bf5c7eae" class=""><mark class="highlight-red"><strong>① Từ vựng<br/></strong></mark>シールドトンネル: hầm khiên<br/>シールドマシン: máy đào khiên<br/>掘進機（くっしんき）: máy đào tiến<br/>掘削（くっさく）: đào<br/>掘進（くっしん）: đào tiến<br/>立坑（たてこう）: giếng đứng<br/>基地（きち）: căn cứ<br/>横向き（よこむき）: hướng ngang<br/>発進（はっしん）: khởi động<br/>セグメント: đốt bê tông<br/>組立てる（くみたてる）: lắp ráp<br/>パネル: tấm panel<br/>軟弱（なんじゃく）: yếu (đất yếu)<br/>地盤（じばん）: nền đất<br/>既設構造物（きせつこうぞうぶつ）: công trình có sẵn<br/>直上（ちょくじょう）: ngay phía trên<br/>適用（てきよう）: áp dụng</p></div><div style="display:contents" dir="auto"><p id="3462f178-c9bf-80a7-acb9-d4cc24aef948" class=""><mark class="highlight-pink"><strong>② Tóm tắt nội dung</strong></mark><strong><br/></strong>シールドトンネルはシールドマシンで掘削（くっさく）する工法（こうほう）である<br/>Là phương pháp đào hầm bằng máy khiên<br/>立坑（たてこう）を作（つく）り、そこから横向（よこむ）きに掘進（くっしん）する<br/>Đào từ giếng đứng rồi tiến ngang<br/>掘削（くっさく）しながらセグメントを組立（くみた）ててトンネルを作（つく）る<br/>Vừa đào vừa lắp đốt bê tông<br/>軟弱地盤（なんじゃくじばん）にも適用（てきよう）できる<br/>Dùng được cho nền đất yếu<br/>上（うえ）に建物（たてもの）があっても施工（せこう）できる<br/>Có thể thi công dù phía trên có công trình</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="53c2f178-c9bf-8207-bc96-81747f1f7125" class="toggle"><li><details open=""><summary><strong>④Đường hầm khoan kích ngầm 推進トンネル</strong></summary><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80ad-b88f-c83b55d0496d" class=""><strong>① Từ vựng</strong></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80e7-bd44-e096f0274a8a" class="">推進（すいしん）: đẩy tiến<br/>立坑（たてこう）: giếng đứng<br/>発進立坑（はっしんたてこう）: hố xuất phát<br/>到達立坑（とうたつたてこう）: hố đích<br/>掘進機（くっしんき）: máy đào tiến<br/>先導体（せんどうたい）: đầu dẫn hướng<br/>刃口（はぐち）: lưỡi cắt<br/>推進管（すいしんかん）: ống kích<br/>圧入（あつにゅう）: ép vào<br/>ジャッキ: kích thủy lực<br/>構築（こうちく）: xây dựng<br/>管路（かんろ）: đường ống<br/>社会基盤（しゃかいきばん）: hạ tầng xã hội</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80eb-a26b-f4726a431751" class=""><strong>② Tóm tắt nội dung</strong></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80cb-83b4-c62a9bded307" class="">推進トンネル（すいしんトンネル）は地中（ちちゅう）に管（かん）を押（お）し込（こ）んで作（つく）るトンネルである<br/>→ Hầm tạo bằng cách đẩy ống vào đất</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80a8-ac8f-e85b5e443b62" class="">発進立坑（はっしんたてこう）から到達立坑（とうたつたてこう）まで施工（せこう）する<br/>→ Làm từ hố xuất phát đến hố đích</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8053-b2ab-f2f0b168ea4f" class="">推進管（すいしんかん）の先（さき）に刃口（はぐち）や掘進機（くっしんき）を取（と）り付（つ）ける<br/>→ Gắn lưỡi cắt hoặc máy ở đầu ống</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8094-8f02-c6aa65713cca" class="">ジャッキの力（ちから）で管（かん）を地中（ちちゅう）に圧入（あつにゅう）する<br/>→ Dùng kích đẩy ống vào đất</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8013-ae5c-f95dc8adda7d" class="">主（おも）に上下水道（じょうげすいどう）などの管路（かんろ）に使（つか）われる<br/>→ Dùng cho đường ống hạ tầng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80fb-a75f-e25b3a5daf4a" class=""><strong>④ Câu hỏi<br/></strong>第1問</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80da-b094-f17735abd534" class="">推進トンネルの特徴はどれですか。<br/>（すいしんとんねるのとくちょうはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80f6-954b-debb85c11999" class="">１．山（やま）を爆破（ばくは）する<br/>２．機械（きかい）で地面（じめん）を削（けず）るだけ<br/>３．管（かん）を地中（ちちゅう）に押（お）し込（こ）んで作（つく）る<br/>４．水（みず）の中（なか）で作（つく）る</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-805c-900d-cebfabe18652" class="">👉 こたえ：３</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8027-abc2-f748db1b2728" class="">第2問</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8075-863c-fabb7f768fdb" class="">推進工法で使（つか）うものはどれですか。<br/>（すいしんこうほうでつかうものはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8082-9476-daa569e0471e" class="">１．ロックボルト（ろっくぼると）<br/>２．推進管（すいしんかん）<br/>３．木材（もくざい）<br/>４．鋼製支保工（こうせいしほこう）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80ef-a5c3-faedcf936b84" class="">👉 こたえ：２</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80fc-a5a0-f4598215fba9" class="">⑤ Câu hỏi nhận diện hình ảnh（CỰC QUAN TRỌNG）<br/>第3問</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-806f-be04-d3f62a370968" class="">下（した）の説明（せつめい）に当（あ）てはまる工法（こうほう）はどれですか。</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80d4-b63f-ee2bde326dbf" class="">「地中（ちちゅう）に管（かん）を押（お）し込（こ）んで施工（せこう）する」</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80ae-8059-ecf0e34433f3" class="">１．山岳トンネル（さんがくとんねる）<br/>２．シールドトンネル<br/>３．推進トンネル<br/>４．開削トンネル（かいさくとんねる）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8099-86c2-d894f54d466b" class="">👉 こたえ：３</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="1e42f178-c9bf-839e-bd7c-810a83f43b2f" class="toggle"><li><details open=""><summary><strong>橋梁工事（きょうりょうこうじ）– Thi công cầu</strong></summary><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80e4-ab9f-edc51fbb6e84" class=""><mark class="highlight-red"><strong>① Từ vựng</strong></mark></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80b1-8be0-ea883b9e6ddd" class="">橋梁（きょうりょう）: cầu<br/>通路（つうろ）: đường đi<br/>構造（こうぞう）: kết cấu<br/><del>桁橋（けたばし）: cầu dầm<br/>トラス橋（とらすばし）: cầu giàn<br/>アーチ橋（あーちばし）: cầu vòm<br/>ラーメン橋（らーめんばし）: cầu khung<br/>斜張橋（しゃちょうきょう）: cầu dây văng</del><br/>吊橋（つりばし）: cầu treo<br/>下部工（かぶこう）: phần móng<br/>上部工（じょうぶこう）: phần thân<br/>基礎工事（きそこうじ）: công trình móng<br/>橋本体（はしほんたい）: thân cầu<br/>工法（こうほう）: phương pháp thi công</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80dc-8410-caccbc883659" class=""><mark class="highlight-red"><strong>② Tóm tắt nội dung</strong></mark></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8079-bc79-c999482198fd" class="">橋梁工事（きょうりょうこうじ）は海（うみ）や川（かわ）を渡（わた）る橋（はし）を作（つく）る工事（こうじ）である<br/>→ Công trình xây cầu</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80da-a9ca-ed87fc5d9b3c" class="">構造（こうぞう）によって種類（しゅるい）が分（わ）かれる<br/>→ Có nhiều loại theo kết cấu</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8014-9b16-d47758111629" class="">工事（こうじ）は下部工（かぶこう）と上部工（じょうぶこう）に分（わ）かれる<br/>→ Chia thành 2 phần</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-805d-9e07-d0da5e508da7" class="">下部工（かぶこう）は橋（はし）を支（ささ）える基礎（きそ）を作（つく）る<br/>→ Làm móng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-808c-ac02-fbb4a76cb2e3" class="">上部工（じょうぶこう）は橋本体（はしほんたい）を作（つく）る<br/>→ Làm thân cầu</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8028-9b0f-de420490d06e" class="">③ Điểm cần lưu ý<br/>🔑 Keyword bắt buộc nhớ</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80f0-b045-fcfe1ca8c4be" class="">下部工<br/>上部工<br/>橋本体</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80a8-b9e6-f07cf66f0763" class="">👀 Nhận diện<br/>nhìn thấy cầu bắc qua sông<br/>có trụ đỡ + mặt cầu<br/>⚠️ Bẫy</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-808b-970a-c28c9f7d6567" class="">下部工 ≠ 上部工</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-803e-97cf-f2b6db0ee82b" class="">👉 下部工 = móng, trụ<br/>👉 上部工 = mặt cầu, phần xe chạy</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8037-a573-c53aa8f52401" class=""><mark class="highlight-red"><strong>④ Câu hỏi<br/></strong></mark>第1問</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-808d-9e8e-efa31ba61bd3" class="">橋梁工事とは何ですか。<br/>（きょうりょうこうじとはなんですか）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8018-9f74-e715d919ba54" class="">１．建物（たてもの）を作（つく）る工事<br/>２．橋（はし）を作（つく）る工事<br/>３．トンネルを掘（ほ）る工事<br/>４．ダムを作（つく）る工事</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80bb-81ea-f59d4d88601f" class="">👉 こたえ：２</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80b4-9263-d72681bb86dd" class="">第2問</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80db-ae61-e8a17a36a6da" class="">下部工とはどれですか。<br/>（かぶこうとはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80b2-84be-e39cd705c168" class="">１．橋本体（はしほんたい）を作る部分<br/>２．橋（はし）のデザイン<br/>３．橋（はし）を支（ささ）える基礎（きそ）の部分<br/>４．電気設備（でんきせつび）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-803e-8bd6-d309d68f09d6" class="">👉 こたえ：３</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="3492f178-c9bf-8095-a4c4-d6899edf54cd" class="toggle"><li><details open=""><summary><strong>Thi công kỹ thuật hạ tầng biển 海洋土木工事</strong></summary><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80b8-a359-ce5a9c532dfa" class="">① Từ vựng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-804e-848d-c54ec5d06dae" class="">海洋（かいよう）: biển<br/>土木工事（どぼくこうじ）: công trình hạ tầng<br/>港（みなと）: cảng<br/>空港（くうこう）: sân bay<br/>岸壁（がんぺき）: bến tàu<br/>防波堤（ぼうはてい）: đê chắn sóng<br/>航路（こうろ）: luồng tàu<br/>埋立地（うめたてち）: đất lấn biển<br/>海底（かいてい）: đáy biển<br/>作業船（さぎょうせん）: tàu thi công<br/>潜水士（せんすいし）: thợ lặn<br/>測量機器（そくりょうきき）: thiết bị đo đạc</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-808f-ab19-d7b111548199" class="">② Tóm tắt nội dung</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80d2-8cd1-c1dc7e829a70" class="">海洋土木工事（かいようどぼくこうじ）は海（うみ）や川（かわ）に構造物（こうぞうぶつ）を作（つく）る工事（こうじ）である<br/>→ Công trình xây dựng trên biển</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-809c-a2ee-f7480948a92b" class="">港（みなと）や空港（くうこう）などを建設（けんせつ）する<br/>→ Xây cảng, sân bay</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-802e-ad7a-df8289d8065e" class="">防波堤（ぼうはてい）で波（なみ）を防（ふせ）ぐ<br/>→ Dùng đê chắn sóng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80bb-ae78-c9b44c74ec47" class="">埋立地（うめたてち）を作（つく）る<br/>→ Lấn biển</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8065-b602-fdd81964c7a8" class="">作業船（さぎょうせん）や潜水士（せんすいし）を使（つか）う<br/>→ Dùng tàu và thợ lặn</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-808e-8042-eda4a5d78ba8" class="">③ Điểm cần lưu ý<br/>🔑 Keyword bắt buộc nhớ</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8069-a718-c6061b667a83" class="">防波堤<br/>港<br/>潜水士</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8068-98f6-dc87f30ffaaf" class="">👀 Nhận diện<br/>biển / tàu / cảng<br/>đê chắn sóng (khối bê tông ngoài biển)<br/>người lặn dưới nước<br/>⚠️ Bẫy</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80df-b59f-fcfac9fde226" class="">海洋土木 ≠ 河川工事</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8098-a909-cb2020627407" class="">👉 海洋 → biển<br/>👉 河川 → sông</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8032-b73f-eae8177a8593" class=""><strong>④ Câu hỏi<br/></strong>第1問</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-803d-ad02-fcfcbdd5ed5f" class="">海洋土木工事とは何ですか。<br/>（かいようどぼくこうじとはなんですか）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-805b-aa95-ef5813936865" class="">１．山（やま）を削（けず）る工事<br/>２．海（うみ）や川（かわ）に構造物（こうぞうぶつ）を作（つく）る工事<br/>３．建物（たてもの）を作（つく）る工事<br/>４．道路（どうろ）を作（つく）る工事</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8074-a016-cf60d0bba9f9" class="">👉 こたえ：２</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80d1-a714-dd38c8931e15" class="">第2問</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80ea-bcf5-ea16429fb0c5" class="">防波堤の役割はどれですか。<br/>（ぼうはていのやくわりはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8073-9bf7-c2ef43edb73b" class="">１．水（みず）を飲（の）む<br/>２．波（なみ）を防（ふせ）ぐ<br/>３．橋（はし）を支（ささ）える<br/>４．電気（でんき）を作（つく）る</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8050-899e-ee88dcca73ed" class="">👉 こたえ：２</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="3492f178-c9bf-8057-bd54-dc07b34cd8b6" class="toggle"><li><details open=""><summary><strong>Thi công đường sắt 鉄道工事</strong></summary><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8064-bda8-e70d95295f43" class="">① Từ vựng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80c1-90e9-cad48f694337" class="">鉄道（てつどう）: đường sắt<br/>鉄道工事（てつどうこうじ）: thi công đường sắt<br/>土木工事（どぼくこうじ）: công trình hạ tầng<br/>電気設備（でんきせつび）: thiết bị điện<br/>建築工事（けんちくこうじ）: công trình xây dựng<br/>専門工事（せんもんこうじ）: công trình chuyên môn<br/>完成（かんせい）: hoàn thành</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8044-be14-f4e1880dd8f0" class="">② Tóm tắt nội dung</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80cc-ae50-c0d7542f186f" class="">鉄道工事（てつどうこうじ）は土木工事（どぼくこうじ）だけではない<br/>→ Không chỉ là công trình hạ tầng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-805f-8b87-f5dfe6d2ff56" class="">電気設備工事（でんきせつびこうじ）や建築工事（けんちくこうじ）も含（ふく）まれる<br/>→ Bao gồm cả điện và xây dựng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80a7-ad42-d4c43805bb57" class="">多（おお）くの専門工事（せんもんこうじ）が関（かか）わる<br/>→ Có nhiều ngành tham gia</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80e0-af7a-d31446aab529" class="">→ 総合工事（そうごうこうじ）<br/>→ Công trình tổng hợp</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80b1-b6cc-f8fbda6b79ac" class="">③ Điểm cần lưu ý<br/>🔑 Keyword bắt buộc nhớ</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-800b-aa8f-da8ddaeee825" class="">電気設備<br/>建築<br/>専門工事</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80d5-94cc-dc9d6c428753" class="">👀 Nhận diện<br/>đường ray (線路)<br/>tàu điện / ga<br/>cột điện, dây điện<br/>⚠️ Bẫy</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80d9-9b93-e39f3ead821d" class="">鉄道工事 ≠ 土木工事だけ</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-806d-85bc-ede4996b2cbe" class="">👉 Sai vì: có cả điện + kiến trúc</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80a7-ab62-f3e588849d96" class="">④ Câu hỏi<br/>第1問</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8018-bd89-fef4e70b2b78" class="">鉄道工事の特徴はどれですか。<br/>（てつどうこうじのとくちょうはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8062-ba5a-eb20f39595d8" class="">１．土木工事だけで行う工事<br/>２．電気設備や建築工事なども含まれる工事<br/>３．木だけで作る工事<br/>４．水の中で行う工事</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8053-a1a2-e60cb05c9cb6" class="">👉 こたえ：２</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-807e-a2bf-db16f16d1231" class="">第2問</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8087-9fd7-f2941f041d2d" class="">鉄道工事に含まれないものはどれですか。<br/>（てつどうこうじにふくまれないものはどれですか）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8018-8976-df469626689b" class="">１．電気設備工事（でんきせつびこうじ）<br/>２．建築工事（けんちくこうじ）<br/>３．専門工事（せんもんこうじ）<br/>４．農業（のうぎょう）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-806c-bb5a-dbdb849243f7" class="">👉 こたえ：４</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="3492f178-c9bf-80af-846b-ed608aefdf2b" class="toggle"><li><details open=""><summary><strong>Thi công cấp thoát nước </strong></summary><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8047-b725-efec407a5fea" class="">① Từ vựng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8004-842c-c03c55a448af" class="">上下水道（じょうげすいどう）: cấp thoát nước<br/>土木工事（どぼくこうじ）: công trình dân dụng<br/>水道施設工事（すいどうしせつこうじ）: công trình cấp nước<br/>下水道配管工事（げすいどうはいかんこうじ）: lắp đặt ống thoát nước<br/>浄水場（じょうすいじょう）: nhà máy nước sạch<br/>下水処理場（げすいしょりじょう）: nhà máy xử lý nước thải<br/>敷地造成（しきちぞうせい）: san lấp mặt bằng<br/>配管（はいかん）: đường ống</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8031-a0d1-f6d8f7157315" class="">② Tóm tắt nội dung</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80a9-808f-dd0ece23e856" class="">上下水道工事（じょうげすいどうこうじ）は、水（みず）の供給（きょうきゅう）と排水（はいすい）に関（かん）する工事（こうじ）です。<br/>→ Công trình cấp thoát nước là công trình liên quan đến cấp và thoát nước</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80cc-881d-c4aee011e4e5" class="">土木工事（どぼくこうじ）と施設工事（しせつこうじ）に分（わ）かれます。<br/>→ Được chia thành công trình dân dụng và công trình thiết bị</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80bd-8c92-c2b06e3b04a3" class="">水道施設工事（すいどうしせつこうじ）では、水（みず）をきれいにして供給（きょうきゅう）します。<br/>→ Công trình cấp nước xử lý nước sạch và cung cấp</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8026-b367-d5b9c4f0771d" class="">下水道工事（げすいどうこうじ）では、汚水（おすい）を処理（しょり）します。<br/>→ Công trình thoát nước xử lý nước bẩn</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8004-b24b-e3f548bfaf4c" class="">③ Điểm cần lưu ý</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8057-b15d-c2409fe7f0f6" class="">🔑 Keyword bắt buộc nhớ<br/>・上下水道 = cấp + thoát nước<br/>・水道 = nước sạch<br/>・下水道 = nước thải<br/>・配管 = ống</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80de-b0dc-ff5a6f5b04c3" class="">👀 Nhận diện<br/>・Thấy ống lớn chôn dưới đất → 下水道配管工事<br/>・Thấy bể xử lý nước → 下水処理場<br/>・Thấy công trình bê tông hộp dẫn nước → thoát nước</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-809b-91e3-d4b850e873e0" class="">⚠️ Bẫy<br/>・水道 = nước sạch (KHÔNG phải nước bẩn)<br/>・下水道 = nước bẩn (hay bị nhầm với 水道)<br/>・土木工事 ≠ 配管工事 (1 cái là nền móng, 1 cái là ống)</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-804d-ae24-fba701c017c7" class="">④ Câu hỏi trắc nghiệm</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80f9-8bc5-df5aecd820b4" class="">第1問<br/>上下水道工事の説明として正しいものはどれか。</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80d3-bbe1-c988ab6cd201" class="">（じょうげすいどうこうじ の せつめい として ただしい もの は どれ か）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8029-90a0-e5ce50c63cc6" class="">１．水だけを供給する工事である（みず だけ を きょうきゅう する こうじ）<br/>２．電気設備だけを設置する工事である（でんきせつび だけ を せっち する こうじ）<br/>３．水の供給と排水を行う工事である（みず の きょうきゅう と はいすい を おこなう こうじ）<br/>４．建物の内装を作る工事である（たてもの の ないそう を つくる こうじ）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8081-a476-c10c7870213a" class="">こたえ：３</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="04b2f178-c9bf-8305-a85a-81faa1f1f248" class="toggle"><li><details open=""><summary><strong>Thi công khắc phục hậu quả thiên tai 災害復旧工事（さいがいふっきゅうこうじ）</strong></summary><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80a2-b45e-dcb237296c70" class="">① Từ vựng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-804f-8d36-e7667532849c" class="">災害（さいがい）: thiên tai<br/>復旧（ふっきゅう）: khôi phục<br/>台風（たいふう）: bão<br/>豪雨（ごうう）: mưa lớn<br/>地震（じしん）: động đất<br/>被害（ひがい）: thiệt hại<br/>土木施設（どぼくしせつ）: công trình hạ tầng<br/>河川（かせん）: sông<br/>海岸（かいがん）: bờ biển<br/>砂防設備（さぼうせつび）: thiết bị chống sạt lở<br/>港湾（こうわん）: cảng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8097-8cff-d7bcbfc59f4c" class="">② Tóm tắt nội dung</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8056-84b6-c59b27f7a852" class="">災害復旧工事（さいがいふっきゅうこうじ）は、災害（さいがい）で壊（こわ）れた施設（しせつ）を直（なお）す工事（こうじ）です。<br/>→ Công trình khắc phục thiên tai là sửa chữa công trình bị hư hại</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80f9-9ab5-fe7e8095a81f" class="">台風（たいふう）や地震（じしん）などで被害（ひがい）が発生（はっせい）します。<br/>→ Thiệt hại xảy ra do bão, động đất</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8027-a63e-d51bb6e4e919" class="">被害（ひがい）を受（う）けた土木施設（どぼくしせつ）を早（はや）く復旧（ふっきゅう）します。<br/>→ Nhanh chóng khôi phục công trình hạ tầng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8005-a269-dca72c0f2868" class="">道路（どうろ）や河川（かせん）、港湾（こうわん）などが対象（たいしょう）です。<br/>→ Đối tượng là đường, sông, cảng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80cd-a583-c44258e2e727" class="">③ Điểm cần lưu ý</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80df-a013-e3abfc170eb7" class="">🔑 Keyword bắt buộc nhớ<br/>・災害 = thiên tai<br/>・復旧 = khôi phục<br/>・被害 → có thiệt hại<br/>・公共施設 = công trình công cộng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80a0-b608-d4f55d8586b6" class="">👀 Nhận diện<br/>・Hình có đổ nát, tàu nằm trên cạn → thiên tai<br/>・Máy móc dọn dẹp sau bão → 災害復旧<br/>・Không phải thi công mới → là sửa chữa</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-807a-b9a4-e9f9ffcdeb14" class="">⚠️ Bẫy<br/>・新設工事 (xây mới) ≠ 復旧工事 (khôi phục)<br/>・見た目 giống công trường bình thường nhưng có dấu hiệu phá hủy → chọn 災害<br/>・Có chữ 被害 → gần như chắc chắn là 災害系</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8064-99b7-f81414823199" class="">④ Câu hỏi trắc nghiệm</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8050-bd7a-f9dc3e9262c3" class="">第1問<br/>災害復旧工事の説明として正しいものはどれか。</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-801d-8a70-ea2a22e54f3d" class="">（さいがいふっきゅうこうじ の せつめい として ただしい もの は どれ か）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-802c-a917-f7b03fda72c7" class="">１．新しい建物を作る工事である（あたらしい たてもの を つくる こうじ）<br/>２．災害で壊れた施設を修理する工事である（さいがい で こわれた しせつ を しゅうり する こうじ）<br/>３．電気設備を設置する工事である（でんきせつび を せっち する こうじ）<br/>４．内装をきれいにする工事である（ないそう を きれい に する こうじ）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8055-8ea7-d9498258c565" class="">こたえ：２</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="ea62f178-c9bf-825b-a4fe-0193f320dc3e" class="toggle"><li><details open=""><summary><strong>その他の土木工事（そのたのどぼくこうじ）Các công trình hạ tầng kỹ thuật khác</strong></summary><div style="display:contents" dir="auto"><p id="aad2f178-c9bf-8348-8f1e-01b9aa683082" class="">👉 その他（そのた）には、</p></div><div style="display:contents" dir="auto"><ul id="ea92f178-c9bf-8276-ade0-01c4d333853c" class="bulleted-list"><li style="list-style-type:disc">空港建設工事（くうこうけんせつこうじ）</li></ul></div><div style="display:contents" dir="auto"><ul id="b892f178-c9bf-828e-920f-0140cfb752f2" class="bulleted-list"><li style="list-style-type:disc">土地区画整理工事（とちくかくせいりこうじ）</li></ul></div><div style="display:contents" dir="auto"><ul id="daa2f178-c9bf-82e2-99de-8169ed602cc7" class="bulleted-list"><li style="list-style-type:disc">農業土木工事（のうぎょうどぼくこうじ）</li></ul></div><div style="display:contents" dir="auto"><ul id="6092f178-c9bf-82f3-9aa6-817a9bf8b65c" class="bulleted-list"><li style="list-style-type:disc">砂防工事（さぼうこうじ）</li></ul></div><div style="display:contents" dir="auto"><ul id="eb32f178-c9bf-8294-a655-01760e9d607d" class="bulleted-list"><li style="list-style-type:disc">森林土木工事（しんりんどぼくこうじ）</li></ul></div><div style="display:contents" dir="auto"><p id="2202f178-c9bf-8213-9e43-01d8650e5f5a" class="">などがあります</p></div><div style="display:contents" dir="auto"><hr id="70a2f178-c9bf-83b9-b36a-81018cdb2900"/></div><div style="display:contents" dir="auto"><ul id="b792f178-c9bf-830f-a70e-814221b9e4f9" class="bulleted-list"><li style="list-style-type:disc">thi công xây dựng sân bay</li></ul></div><div style="display:contents" dir="auto"><ul id="f052f178-c9bf-8337-87e3-01a9d4f9ae1f" class="bulleted-list"><li style="list-style-type:disc">thi công điều chỉnh quy hoạch đất đai</li></ul></div><div style="display:contents" dir="auto"><ul id="37b2f178-c9bf-82ae-b2c4-01b16167383f" class="bulleted-list"><li style="list-style-type:disc">thi công hạ tầng kỹ thuật trong nông nghiệp</li></ul></div><div style="display:contents" dir="auto"><ul id="08c2f178-c9bf-824e-b78d-01278f35ea24" class="bulleted-list"><li style="list-style-type:disc">thi công chống lở cát</li></ul></div><div style="display:contents" dir="auto"><ul id="5592f178-c9bf-836e-846d-01c4c8a85fe3" class="bulleted-list"><li style="list-style-type:disc">thi công hạ tầng kỹ thuật trong lâm nghiệp</li></ul></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="1cd2f178-c9bf-83ea-a917-01158d55cd18" class="toggle"><li><details open=""><summary><strong>3.1.2. Thi công xây dựng nhà 建築工事</strong></summary><div style="display:contents" dir="auto"><ul id="3622f178-c9bf-839d-ad81-01def7ddd248" class="toggle"><li><details open=""><summary><strong>Tóm tắt chung</strong></summary><div style="display:contents" dir="auto"><p id="3492f178-c9bf-803a-b115-d49e2e44d65f" class=""><strong>① Từ vựng</strong></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-802c-b82b-e7a19ff53138" class="">建築工事（けんちくこうじ）: công trình xây dựng<br/>住宅（じゅうたく）: nhà ở<br/>鉄筋コンクリート造（てっきんコンクリートぞう）: bê tông cốt thép<br/>鉄骨造（てっこつぞう）: kết cấu khung thép<br/>鉄骨鉄筋コンクリート造（てっこつてっきんコンクリートぞう）: bê tông cốt thép + khung thép<br/>木造（もくぞう）: kết cấu gỗ<br/>コンクリートブロック造（コンクリートブロックぞう）: kết cấu block bê tông<br/>柱（はしら）: cột<br/>梁（はり）: dầm<br/>型枠（かたわく）: cốp pha</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80b9-9ad9-dc4baf86d98a" class=""><strong>② Tóm tắt nội dung</strong></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8056-b834-f63f2b23a785" class="">建築工事（けんちくこうじ）は、生活（せいかつ）に必要（ひつよう）な建物（たてもの）を作（つく）る工事（こうじ）です。<br/>→ Là công trình xây nhà để phục vụ đời sống</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8031-902c-d960ea1ddab4" class="">建物（たてもの）は構造（こうぞう）によって分類（ぶんるい）されます。<br/>→ Nhà được phân loại theo kết cấu</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-807e-9817-c569ab243c24" class="">鉄筋コンクリート造（てっきんコンクリートぞう）は、鉄筋（てっきん）とコンクリートを使（つか）います。<br/>→ BTCT dùng thép + bê tông</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80ab-ac14-c41f242ded46" class="">鉄骨造（てっこつぞう）は、柱（はしら）や梁（はり）に鉄骨（てっこつ）を使（つか）います。<br/>→ Khung thép dùng thép làm cột, dầm</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80c6-a229-c19c81428704" class="">木造（もくぞう）は、木材（もくざい）を使（つか）った構造（こうぞう）です。<br/>→ Kết cấu gỗ dùng gỗ</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80b3-ae65-e72cd596847e" class="">③ Điểm cần lưu ý</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-808f-9771-ed3b47fef8df" class="">🔑 Keyword bắt buộc nhớ<br/>・鉄筋 = thép nhỏ (cốt thép)<br/>・鉄骨 = khung thép to<br/>・型枠 + コンクリート = BTCT<br/>・柱・梁 = cấu trúc chính</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80e7-bcac-ec4bf5a325b3" class="">👀 Nhận diện<br/>・Thấy đổ bê tông vào khuôn → 鉄筋コンクリート<br/>・Thấy khung thép lộ ra → 鉄骨造<br/>・Nhà gỗ → 木造</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-806c-9b78-f44433886324" class="">⚠️ Bẫy<br/>・鉄筋 ≠ 鉄骨 (rất hay nhầm)<br/>・có cả 2 → 鉄骨鉄筋コンクリート<br/>・木造 hay bị nhầm với コンクリートブロック</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80f6-b3ba-d5fcc217e655" class="">④ Câu hỏi trắc nghiệm</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80ec-ab7d-d813f19629c3" class="">第◯問<br/>以下の文章の（　）に入る言葉を選びなさい。<br/>鉄筋コンクリート造は、（　）にコンクリートを流し込んで作る構造である。</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80c5-85ea-c193e7815a17" class="">（てっきんコンクリートぞうは、（　）にコンクリートをながしこんでつくるこうぞうである）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-805e-b2c8-d23da9896a6b" class="">１．柱（はしら）<br/>２．型枠（かたわく）<br/>３．木材（もくざい）<br/>４．ガラス</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-808d-bd43-c6514b0843d9" class="">こたえ：２</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-802f-b7da-ce705f338be5" class="">
+</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="9e02f178-c9bf-8377-a4ba-01337ba0c8b7" class="toggle"><li><details open=""><summary><strong>Thi công chuẩn bị 準備工事 </strong></summary><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8069-b6fd-f5ed5cd3dc2f" class="">① Từ vựng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80c9-9f32-c91087bafdf3" class="">準備工事（じゅんびこうじ）: công tác chuẩn bị<br/>仮設（かせつ）: tạm thời<br/>仮囲い（かりがこい）: hàng rào tạm<br/>工事事務所（こうじじむしょ）: văn phòng công trường<br/>休憩所（きゅうけいじょ）: khu nghỉ<br/>給排水設備（きゅうはいすいせつび）: cấp thoát nước<br/>地盤調査（じばんちょうさ）: khảo sát nền đất<br/>ボーリング調査（ボーリングちょうさ）: khoan khảo sát<br/>支持層（しじそう）: tầng chịu lực<br/>試掘（しくつ）: đào thử<br/>障害物（しょうがいぶつ）: vật cản</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80d2-a2c4-ed6a2d765ea7" class="">② Tóm tắt nội dung</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8000-81c9-d935fee8e40e" class="">準備工事（じゅんびこうじ）は、建物（たてもの）を建（た）てる前（まえ）に行（おこな）う工事（こうじ）です。<br/>→ Là công việc làm trước khi xây nhà</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-804e-9a81-d1e7818a2072" class="">仮囲い（かりがこい）や仮設施設（かせつしせつ）を設置（せっち）します。<br/>→ Lắp hàng rào và công trình tạm</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80a2-a5c9-f80a15550f8a" class="">電気（でんき）や給排水設備（きゅうはいすいせつび）も準備（じゅんび）します。<br/>→ Chuẩn bị điện và nước</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8055-b61a-f52fbdc18f1c" class="">地盤調査（じばんちょうさ）を行（おこな）い、安全（あんぜん）を確認（かくにん）します。<br/>→ Khảo sát đất để đảm bảo an toàn</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-801c-9594-f10dd1d7d382" class="">③ Điểm cần lưu ý</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80ab-8a85-d2430e11cf10" class="">🔑 Keyword bắt buộc nhớ<br/>・準備 = trước khi thi công<br/>・仮設 = tạm thời<br/>・地盤調査 = khảo sát đất<br/>・支持層 = tầng chịu lực</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8009-b77f-f6c409cceba9" class="">👀 Nhận diện<br/>・Có hàng rào bao quanh → 準備工事<br/>・Có container, văn phòng tạm → 準備<br/>・Có khoan đất → 地盤調査</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-807d-915e-c2efd6d9c690" class="">⚠️ Bẫy<br/>・準備工事 ≠ xây dựng chính<br/>・ボーリング → không phải khoan dầu → là khảo sát<br/>・試掘 → đào thử, không phải đào chính</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8024-93aa-fff459a04021" class="">④ Câu hỏi trắc nghiệm</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8032-8fd7-ef353a2eac6a" class="">第◯問<br/>以下の文章の（　）に入る言葉を選びなさい。<br/>建物を建てる前に行う工事は（　）である。</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-800a-bcb1-d33281d33249" class="">（たてものをたてるまえにおこなうこうじは（　）である）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8058-a2b7-fe0d6ca61e6b" class="">１．解体工事（かいたいこうじ）<br/>２．準備工事（じゅんびこうじ）<br/>３．仕上工事（しあげこうじ）<br/>４．設備工事（せつびこうじ）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80c3-a020-e8610dbf4842" class="">こたえ：２</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="1582f178-c9bf-827b-ac15-81e86ab6d4a8" class="toggle"><li><details open=""><summary><strong>Thi công chống lở đất 山留め工事（やまどめこうじ）</strong></summary><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8007-b83b-fe9fa44db038" class="">① Từ vựng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-806d-8d16-ccaa2692124e" class="">山留め（やまどめ）: chống sạt lở đất<br/>掘削（くっさく）: đào đất<br/>土壁（つちかべ）: tường đất<br/>崩れる（くずれる）: sụp đổ<br/>支保工（しほこう）: kết cấu chống đỡ<br/>仮設壁（かせつへき）: tường tạm<br/>地中（ちちゅう）: dưới đất<br/>支持（しじ）: chống đỡ</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8020-be48-f7d0fd1a7c5e" class="">② Tóm tắt nội dung</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8024-adc5-ce23ad3201d3" class="">山留め工事（やまどめこうじ）は、掘削（くっさく）時（じ）に土（つち）が崩（くず）れないようにする工事（こうじ）です。<br/>→ Là công việc chống đất sụp khi đào</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-809e-8df2-ce45198f0e2c" class="">地中（ちちゅう）に仮設（かせつ）の壁（かべ）を作（つく）ります。<br/>→ Tạo tường tạm dưới đất</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8016-9ea6-e9379c04de5a" class="">支保工（しほこう）で土（つち）を支（ささ）えます。<br/>→ Dùng hệ chống để giữ đất</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8063-aab8-ca879bfead8b" class="">安全（あんぜん）に掘削（くっさく）するために必要（ひつよう）です。<br/>→ Cần thiết để đào an toàn</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-805a-8200-e6e81d6ce7db" class="">③ Điểm cần lưu ý</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-800f-8d09-f65d83b9bbb0" class="">🔑 Keyword bắt buộc nhớ<br/>・崩れる = sập<br/>・支保工 = chống đỡ<br/>・仮設 = tạm<br/>・掘削 = đào</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80f1-a68b-c0597e5b01b0" class="">👀 Nhận diện<br/>・Tường gỗ / thép giữ đất → 山留め<br/>・Đào sâu + có vách giữ → chống sạt<br/>・Không phải xây nhà → là bảo vệ đất</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80d6-a91a-d326d26d57a1" class="">⚠️ Bẫy<br/>・型枠 ≠ 山留め (cốp pha vs chống đất)<br/>・見た目 giống tường → nhưng là tường tạm<br/>・có chữ 支保 → chắc chắn 山留め</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80cc-9c8c-d6cf1da232fd" class="">④ Câu hỏi trắc nghiệm</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8073-bb4d-ce2b40892b49" class="">第◯問<br/>以下の文章の（　）に入る言葉を選びなさい。<br/>掘削工事中に土が崩れないようにする工事は（　）である。</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80d8-a224-ddfb012da5d0" class="">（くっさくこうじちゅうに つちがくずれないようにするこうじは（　）である）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-807d-9b5b-f38dcb88027a" class="">１．基礎工事（きそこうじ）<br/>２．山留め工事（やまどめこうじ）<br/>３．解体工事（かいたいこうじ）<br/>４．仕上工事（しあげこうじ）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8031-b93f-e5418c00d8d9" class="">こたえ：２</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="3492f178-c9bf-80bc-8144-ca8fb2b4c523" class="toggle"><li><details open=""><summary><strong>Thi công đóng cọc 杭工事（くいこうじ）</strong></summary><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80fd-bbc5-e09f14f415af" class="">① Từ vựng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-800a-93ad-daea37ea3c22" class="">杭（くい）: cọc<br/>杭工事（くいこうじ）: thi công cọc<br/>支持層（しじそう）: tầng chịu lực<br/>先端（せんたん）: đầu (cọc)<br/>埋め込む（うめこむ）: chôn xuống<br/>場所打ちコンクリート杭（ばしょううちコンクリートぐい）: cọc đúc tại chỗ<br/>既成杭（きせいぐい）: cọc đúc sẵn<br/>運び込む（はこびこむ）: vận chuyển vào<br/>製作（せいさく）: chế tạo</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8016-b2b2-df330fc5e101" class="">② Tóm tắt nội dung</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8000-b4a3-c5170c929e29" class="">杭工事（くいこうじ）は、建物（たてもの）を支（ささ）えるために杭（くい）を地中（ちちゅう）に入（い）れる工事（こうじ）です。<br/>→ Là thi công đóng cọc để đỡ công trình</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80aa-bb08-ca070b61d5ae" class="">杭（くい）の先端（せんたん）は支持層（しじそう）まで届（とど）けます。<br/>→ Đầu cọc phải chạm tầng chịu lực</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80cc-bd13-d76adac72ecd" class="">工法（こうほう）には、場所打ち杭（ばしょううちぐい）と既成杭（きせいぐい）があります。<br/>→ Có 2 phương pháp chính</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8081-b57d-c9ea47998e79" class="">場所打ち杭（ばしょううちぐい）は現場（げんば）で作（つく）ります。<br/>→ Đúc tại công trường</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8092-8a10-e2060ea70473" class="">既成杭（きせいぐい）は工場（こうじょう）で作（つく）って運（はこ）びます。<br/>→ Làm sẵn rồi mang tới</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8024-b9e2-c9df0441a6bf" class="">③ Điểm cần lưu ý</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-805b-be98-d66f1b433080" class="">🔑 Keyword bắt buộc nhớ<br/>・支持層 = tầng chịu lực<br/>・先端 = đầu cọc<br/>・場所打ち = làm tại chỗ<br/>・既成杭 = làm sẵn</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80b0-9ab6-cab3c89d150a" class="">👀 Nhận diện<br/>・Cọc dài đóng xuống đất → 杭工事<br/>・Máy đóng cọc → chắc chắn<br/>・Có khoan sâu → liên quan cọc</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8025-a354-d36092d8ff85" class="">⚠️ Bẫy<br/>・場所打ち ≠ 既成杭 (hay nhầm)<br/>・見た目 giống khoan → nhưng mục đích là đóng cọc<br/>・không phải 山留め (cái kia giữ đất)</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-806b-bc7e-e2d2031bfab8" class="">④ Câu hỏi trắc nghiệm</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80aa-91da-c05a07df853b" class="">第◯問<br/>以下の文章の（　）に入る言葉を選びなさい。<br/>杭の先端は（　）まで届くようにする。</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8002-b317-f107e786969c" class="">（くいのせんたんは（　）までとどくようにする）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-805a-aff5-df65fab02f23" class="">１．地表（ちひょう）<br/>２．支持層（しじそう）<br/>３．空気中（くうきちゅう）<br/>４．水面（すいめん）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80a4-9f74-c6a753aaba0d" class="">こたえ：２</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="3492f178-c9bf-8008-8440-c08cd52700c5" class="toggle"><li><details open=""><summary><strong>Thi công đào đắp 土工事（どこじ）</strong></summary><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8032-9b15-efa6c883e5be" class=""><mark class="highlight-red"><strong>① Từ vựng</strong></mark></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80da-9e5e-d4fe6f0e4cbc" class="">土工事（どこうじ）: công tác đất<br/>掘削（くっさく）: đào đất<br/>残土（ざんど）: đất thừa<br/>バックホウ: máy xúc (excavator)<br/>クラムシェル: máy ngoạm đất<br/>ダンプトラック: xe ben<br/>排水（はいすい）: thoát nước<br/>ポンプ: máy bơm<br/>地面（じめん）: mặt đất</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80d0-b1bc-da659f6ae08e" class=""><mark class="highlight-red"><strong>② Tóm tắt nội dung</strong></mark></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80de-bb81-ef6cae40995b" class="">土工事（どこうじ）は、地面（じめん）を掘（ほ）って構造物（こうぞうぶつ）を作（つく）る工事（こうじ）です。<br/>→ Là công việc đào đất để làm phần dưới</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-804b-922e-c3d6d63f11cd" class="">掘削（くっさく）にはバックホウなどの機械（きかい）を使（つか）います。<br/>→ Dùng máy xúc để đào</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-809e-a02b-c4b97f27b157" class="">出（で）た土（つち）は残土（ざんど）として運（はこ）び出（だ）します。<br/>→ Đất dư được chở đi</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80ff-91e9-f56d2853cebd" class="">水（みず）が出（で）た場合（ばあい）はポンプで排水（はいすい）します。<br/>→ Nếu có nước thì phải bơm ra</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80f0-a286-d441b8536410" class=""><mark class="highlight-red"><strong>③ Điểm cần lưu ý</strong></mark></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80b2-93de-eabbda585390" class="">🔑 Keyword bắt buộc nhớ<br/>・掘削 = đào<br/>・残土 = đất thừa<br/>・排水 = thoát nước<br/>・バックホウ = máy xúc</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80ae-85a5-fcd581c11ff5" class="">👀 Nhận diện<br/>・Máy xúc đào đất → 土工事<br/>・Xe ben chở đất → 土工事<br/>・Có hố đất → đang đào</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80a4-ab20-f75f040e84ba" class="">⚠️ Bẫy<br/>・バックホウ ≠ クレーン<br/>・残土 ≠ ゴミ (không phải rác)<br/>・đào đất ≠ 杭工事 (cọc)</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8002-9115-f72ad61441df" class=""><mark class="highlight-red"><strong>④ Câu hỏi trắc nghiệm</strong></mark></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-806d-8d91-f713ad33c0a7" class="">第◯問<br/>以下の文章の（　）に入る言葉を選びなさい。<br/>掘削によって出た土は（　）として運び出される。</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-805d-a11c-e0702d7d735b" class="">（くっさくによってでたつちは（　）としてはこびだされる）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8051-bfb9-ea5f1130f979" class="">１．廃水（はいすい）<br/>２．残土（ざんど）<br/>３．コンクリート<br/>４．木材（もくざい）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-802b-996d-ead2c81dac4d" class="">こたえ：２</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="3492f178-c9bf-800a-8a26-db5b67b58d74" class="toggle"><li><details open=""><summary><strong>Thi công thân nhà phần ngầm 地下躯体工事</strong></summary><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8008-b1a4-cc92b33dbc8a" class="">① Từ vựng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80a5-b44f-dd5e461e84a2" class="">地下（ちか）: dưới đất<br/>躯体（くたい）: kết cấu chính (thân nhà)<br/>基礎（きそ）: móng<br/>柱（はしら）: cột<br/>梁（はり）: dầm<br/>壁（かべ）: tường<br/>床（ゆか）: sàn<br/>鉄筋工事（てっきんこうじ）: thi công cốt thép<br/>型枠工事（かたわくこうじ）: thi công cốp pha<br/>コンクリート圧送（コンクリートあっそう）: bơm bê tông</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80aa-ade8-ce943fbdc2c9" class="">② Tóm tắt nội dung</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8078-8cdc-f865ea457897" class="">地下躯体工事（ちかくたいこうじ）は、地下（ちか）に建物（たてもの）の構造（こうぞう）を作（つく）る工事（こうじ）です。<br/>→ Là thi công phần kết cấu dưới đất</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80a7-8568-df23c3951427" class="">基礎（きそ）、柱（はしら）、梁（はり）、床（ゆか）などを作（つく）ります。<br/>→ Làm móng, cột, dầm, sàn</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-806d-af38-c119ed921349" class="">鉄筋工事（てっきんこうじ）や型枠工事（かたわくこうじ）が行（おこな）われます。<br/>→ Có thi công thép và cốp pha</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-801f-9fdb-d3ed685f564b" class="">コンクリートを打設（だせつ）して構造（こうぞう）を完成（かんせい）します。<br/>→ Đổ bê tông để hoàn thiện</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8020-a543-ccbd4f610017" class="">③ Điểm cần lưu ý</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80f7-8474-e830a31745d8" class="">🔑 Keyword bắt buộc nhớ<br/>・躯体 = khung kết cấu chính<br/>・地下 = dưới đất<br/>・鉄筋 + 型枠 + コンクリート = bộ 3 cực quan trọng<br/>・基礎 = móng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8015-9652-f8c8bf9d8b3c" class="">👀 Nhận diện<br/>・Có bê tông + giàn giáo + cốt thép → 躯体工事<br/>・Công trình đang làm phần khung → 躯体<br/>・Nằm dưới đất → 地下躯体</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80d2-9f72-fa24a8db4a43" class="">⚠️ Bẫy<br/>・躯体 ≠ 土工事 (đào đất)<br/>・躯体 ≠ 仕上げ (hoàn thiện)<br/>・chỉ có thép chưa đổ bê tông → chưa hoàn thành躯体</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80f6-a9ff-ce898175c085" class="">④ Câu hỏi trắc nghiệm</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80d2-b5ea-f72968f39097" class="">第◯問<br/>以下の文章の（　）に入る言葉を選びなさい。<br/>基礎や柱、梁などで構成される建物の構造部分を（　）という。</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-804a-9145-d1e78f09fddc" class="">（きそやはしら、はりなどでこうせいされるたてもののこうぞうぶぶんを（　）という）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80a3-8732-ea55012c6972" class="">１．仕上げ（しあげ）<br/>２．躯体（くたい）<br/>３．設備（せつび）<br/>４．外装（がいそう）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8032-8593-f3479fb62916" class="">こたえ：２</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="3492f178-c9bf-8012-b46e-c6be943884f1" class="toggle"><li><details open=""><summary><strong>Thi công thân nhà phần nổi  地上躯体工事</strong></summary><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80bc-b792-d87c655f7c4e" class=""><strong>① Từ vựng</strong></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80e4-8661-da5cacece1ac" class="">地上（ちじょう）: trên mặt đất<br/>躯体（くたい）: kết cấu chính<br/>鉄骨（てっこつ）: khung thép<br/>鉄骨工事（てっこつこうじ）: thi công khung thép<br/>クレーン: cần cẩu<br/>移動式クレーン（いどうしきクレーン）: cẩu di động<br/>タワークレーン: cẩu tháp<br/>吊り上げる（つりあげる）: nâng lên<br/>ボルト: bu lông<br/>締める（しめる）: siết chặt</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8008-a077-e1e87a64c4c9" class=""><strong>② Tóm tắt nội dung</strong></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80a7-8692-e40870c1a849" class="">地上躯体工事（ちじょうくたいこうじ）は、地上（ちじょう）で建物（たてもの）の構造（こうぞう）を作（つく）る工事（こうじ）です。<br/>→ Là thi công phần khung trên mặt đất</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8062-aa45-e60859b5de55" class="">鉄骨（てっこつ）を使（つか）って骨組（ほねぐ）みを作（つく）ります。<br/>→ Dùng khung thép làm bộ khung</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80d7-bfc2-cb31d91eecab" class="">クレーンで鉄骨（てっこつ）を吊（つ）り上（あ）げます。<br/>→ Dùng cẩu nâng thép</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8007-a8ca-c07522e38226" class="">ボルトで固定（こてい）して組（く）み立（た）てます。<br/>→ Siết bu lông để lắp ghép</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8019-9cbb-e60de3f42beb" class="">③ Điểm cần lưu ý</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-808b-b30a-e2a45194faab" class="">🔑 Keyword bắt buộc nhớ<br/>・鉄骨 = khung thép<br/>・クレーン = nâng<br/>・ボルト = siết<br/>・地上 = trên mặt đất</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8035-8d57-f6683022b9e9" class="">👀 Nhận diện<br/>・Khung thép cao tầng → 地上躯体<br/>・Có cẩu đang nâng thép → 鉄骨工事<br/>・Chưa có tường hoàn thiện → đang làm khung</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-809d-9b8d-ee1a73103edd" class="">⚠️ Bẫy<br/>・鉄骨工事 = 1 phần của 地上躯体<br/>・躯体 ≠ 仕上げ<br/>・地下躯体 vs 地上躯体 → nhìn vị trí (trên hay dưới đất)</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8053-a38f-f0abe0df99fb" class="">④ Câu hỏi trắc nghiệm</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-802b-9ec1-e4d20f3e31a8" class="">第◯問<br/>以下の文章の（　）に入る言葉を選びなさい。<br/>鉄骨をクレーンで持ち上げ、ボルトで固定する工事は（　）である。</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8056-89bb-d248066a79f8" class="">（てっこつをクレーンでもちあげ、ボルトでこていするこうじは（　）である）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80f7-abb7-f892290f6932" class="">１．土工事（どこうじ）<br/>２．鉄骨工事（てっこつこうじ）<br/>３．解体工事（かいたいこうじ）<br/>４．舗装工事（ほそうこうじ）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-807a-b60a-db5f8860cc41" class="">こたえ：２</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="3492f178-c9bf-8095-985b-ec8dc3f743bd" class="toggle"><li><details open=""><summary><strong>Thi công hoàn thiện nội ngoại thất 内外装仕上げ工事</strong></summary><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8062-a378-eedab43fb9f0" class=""><strong>① Từ vựng</strong></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80b4-839e-d5be32e10849" class="">内装（ないそう）: nội thất<br/>外装（がいそう）: ngoại thất<br/>仕上げ（しあげ）: hoàn thiện<br/>防水（ぼうすい）: chống thấm<br/>屋根（やね）: mái<br/>塗装（とそう）: sơn<br/>タイル: gạch ốp<br/>建具（たてぐ）: cửa<br/>左官（さかん）: trát vữa<br/>カーテンウォール: tường kính</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8024-9e3c-fa3fa0e8b116" class=""><strong>② Tóm tắt nội dung</strong></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8083-a112-c484d6282094" class="">内外装仕上げ工事（ないがいそうしあげこうじ）は、建物（たてもの）を完成（かんせい）させる工事（こうじ）です。<br/>→ Là công đoạn hoàn thiện cuối cùng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8079-b4d9-c3dec9de1b4d" class="">躯体工事（くたいこうじ）の後（あと）に行（おこな）われます。<br/>→ Làm sau phần khung</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80c9-aff7-c6a3194eb820" class="">外装（がいそう）では、屋根（やね）や外壁（がいへき）を仕上（しあ）げます。<br/>→ Làm mái và tường ngoài</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-802e-8a0f-fb13827bff19" class="">内装（ないそう）では、壁（かべ）や床（ゆか）をきれいにします。<br/>→ Làm đẹp bên trong</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80cc-ae7c-d7140c9f932e" class=""><strong>③ Điểm cần lưu ý</strong></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8064-869b-e1e6531344cd" class="">🔑 Keyword bắt buộc nhớ<br/>・仕上げ = hoàn thiện<br/>・内装 = bên trong<br/>・外装 = bên ngoài<br/>・塗装・タイル = dấu hiệu hoàn thiện</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80d6-b08e-d3e7884f4e27" class="">👀 Nhận diện<br/>・Nhà gần hoàn thành → 仕上げ<br/>・Có sơn, gạch, kính → hoàn thiện<br/>・Bên trong đẹp → 内装</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80d4-b0fa-ff7fa9fd1582" class="">⚠️ Bẫy<br/>・仕上げ ≠ 躯体 (khung)<br/>・内装 ≠ 外装 (hay đảo ngược)<br/>・chưa đẹp → chưa phải仕上げ</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80d7-8355-cd241c2dbc10" class=""><strong>④ Câu hỏi trắc nghiệm</strong></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8058-bb9b-ca5f7c206282" class="">第◯問<br/>以下の文章の（　）に入る言葉を選びなさい。<br/>建物を美しく見せるための工事は（　）である。</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8018-9eb0-cfe4a776024e" class="">（たてものをうつくしくみせるためのこうじは（　）である）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80cc-bf1d-e664942409d4" class="">１．土工事（どこうじ）<br/>２．杭工事（くいこうじ）<br/>３．仕上げ工事（しあげこうじ）<br/>４．解体工事（かいたいこうじ）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-800c-a53a-d35a4af5d104" class="">こたえ：３</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="b512f178-c9bf-83ae-9931-0181e7c554a9" class="toggle"><li><details open=""><summary><strong>Thi công chống động đất  耐震工事</strong></summary><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80f5-9c48-f36c683a777b" class=""><strong>① Từ vựng</strong></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8067-b78e-e678695ab585" class="">耐震（たいしん）: chống động đất<br/>倒壊（とうかい）: sập đổ<br/>制震（せいしん）: giảm chấn<br/>免震（めんしん）: cách ly địa chấn<br/>揺れ（ゆれ）: rung lắc<br/>柱（はしら）: cột<br/>梁（はり）: dầm<br/>ダンパー: giảm chấn (thiết bị)<br/>免震装置（めんしんそうち）: thiết bị cách chấn<br/>エネルギー吸収（エネルギーきゅうしゅう）: hấp thụ năng lượng</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80a7-b7c9-e802574ff20f" class=""><strong>② Tóm tắt nội dung</strong></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8046-bb9c-faa8efebdeb1" class="">耐震工事（たいしんこうじ）は、建物（たてもの）が地震（じしん）で倒壊（とうかい）しないようにする工事（こうじ）です。<br/>→ Là thi công để nhà không bị sập khi động đất</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80bd-a46a-f626e9b9cd33" class="">耐震（たいしん）、制震（せいしん）、免震（めんしん）の3種類（しゅるい）があります。<br/>→ Có 3 loại chính</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-806b-89d4-d9f245345bd4" class="">耐震工事（たいしんこうじ）は、柱（はしら）や梁（はり）を強（つよ）くします。<br/>→ Làm kết cấu chắc hơn</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80a9-986b-f1a991aa9e3d" class="">制震工事（せいしんこうじ）は、揺（ゆ）れを吸収（きゅうしゅう）します。<br/>→ Hấp thụ rung lắc</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8080-851e-edac30654f8d" class="">免震工事（めんしんこうじ）は、揺れを建物に伝えにくくします。<br/>→ Ngăn rung truyền vào nhà</p></div><div style="display:contents" dir="ltr"><figure id="3492f178-c9bf-80e8-a1d1-fe03e93e68eb" class="image"><a href="Ch%C6%B0%C6%A1ng%203/Screenshot_2026-04-21_at_16.51.32.png"><img style="width:1064px" src="Ch%C6%B0%C6%A1ng%203/Screenshot_2026-04-21_at_16.51.32.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8005-b01e-dbbf214ff694" class=""><strong>③ Điểm cần lưu ý</strong></p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8041-842f-ddf3e189e8f8" class="">🔑 Keyword bắt buộc nhớ<br/>・耐震 = làm chắc<br/>・制震 = giảm rung<br/>・免震 = chặn rung<br/>・ダンパー = hấp thụ</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8056-b7ba-fd19ef5f9805" class="">👀 Nhận diện<br/>・Có thanh chéo thép → 耐震<br/>・Có thiết bị lò xo/damper → 制震<br/>・Có đế cách ly dưới móng → 免震</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-804e-a53c-ea6bbfbd33fa" class="">⚠️ Bẫy<br/>・耐震 ≠ 制震 ≠ 免震 (rất hay nhầm)<br/>・ダンパー → không phải trang trí<br/>・免震 thường ở móng (dưới)</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8013-b4b6-f16ed4d25ab7" class="">④ Câu hỏi trắc nghiệm</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-809a-9781-cd1f76598a78" class="">第◯問<br/>以下の文章の（　）に入る言葉を選びなさい。<br/>地震の揺れを建物に伝えにくくする工事は（　）である。</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80d6-9a0a-f76ce583d28c" class="">（じしんのゆれをたてものにつたえにくくするこうじは（　）である）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-8032-a324-c2d4cbdf2963" class="">１．耐震工事（たいしんこうじ）<br/>２．制震工事（せいしんこうじ）<br/>３．免震工事（めんしんこうじ）<br/>４．解体工事（かいたいこうじ）</p></div><div style="display:contents" dir="auto"><p id="3492f178-c9bf-80a6-b3b5-c3202365ddf3" class="">こたえ：３</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="3492f178-c9bf-807b-8c64-c12049feae66" class="toggle"><li><details open=""><summary></summary></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="3e82f178-c9bf-830c-9896-812f527d25fd" class="toggle"><li><details open=""><summary><strong>3.1.3. Thi công cơ sở hạ tầng thiết yếu và trang thiết bịアイフライン設備工事</strong></summary><div style="display:contents" dir="auto"><p id="1aa2f178-c9bf-820a-9db7-81bfca30fa65" class=""><mark class="highlight-brown">電気・ガス・水道（すいどう）などの設備（せつび）を「ライフライン」と言（い）う<br/>→ Điện, gas, nước gọi là “hạ tầng thiết yếu”<br/>現代（げんだい）では電話（でんわ）やインターネットなどの通信（つうしん）も含（ふく）まれる<br/>→ Hiện nay bao gồm cả điện thoại, internet</mark></p></div><div style="display:contents" dir="auto"><ul id="1a32f178-c9bf-8360-a8e6-01d006ebd038" class="toggle"><li><details open=""><summary><mark class="highlight-red"><strong>(1) Thi công cơ sở hạ tầng thiết yếu</strong></mark></summary><div style="display:contents" dir="auto"><ul id="2e12f178-c9bf-82e2-8957-8103d4ddfe26" class="toggle"><li><details open=""><summary><strong>Thi công điện 電気工事（でんきこうじ）</strong></summary><div style="display:contents" dir="auto"><p id="16f2f178-c9bf-833d-9923-01e11f0cce18" class="">🧾 ① Nội dung (song ngữ – đơn giản)<br/>発電所（はつでんしょ）で作（つく）られた電気（でんき）は、送電線路（そうでんせんろ）を通（とお）る<br/>→ Điện được tạo ở nhà máy điện và truyền qua đường dây<br/>変電所（へんでんしょ）を通（とお）って、建物（たてもの）に送（おく）られる<br/>→ Qua trạm biến áp rồi vào công trình<br/>建物内（たてものない）では配電盤（はいでんばん）を通（とお）って各場所（かくばしょ）に供給（きょうきゅう）される<br/>→ Trong nhà, điện được phân phối qua tủ điện</p></div><div style="display:contents" dir="auto"><p id="01e2f178-c9bf-83cf-b277-8127c28292a5" class="">➡️ まとめ<br/>電気（でんき）を建物（たてもの）に送（おく）って使（つか）えるようにする工事<br/>→ Thi công hệ thống điện</p></div><div style="display:contents" dir="auto"><p id="7202f178-c9bf-82a3-9ccb-019d15b18b03" class="">🧠 ② Giải thích dễ hiểu</p></div><div style="display:contents" dir="auto"><p id="1552f178-c9bf-8335-a2ae-01c756de0c92" class="">Điện đi theo đường:</p></div><div style="display:contents" dir="auto"><p id="f132f178-c9bf-8294-a6a6-8135ead3de88" class="">発電所 → 電線 → 変電所 → 建物 → 配電盤</p></div><div style="display:contents" dir="auto"><p id="2452f178-c9bf-833a-832f-01ceb6112b69" class="">👉 電気工事 = làm hệ thống này</p></div><div style="display:contents" dir="auto"><p id="ff62f178-c9bf-8365-81a5-81f66672db59" class="">🎯 ③ Dấu hiệu đi thi</p></div><div style="display:contents" dir="auto"><p id="c0d2f178-c9bf-823d-8d19-01bbb400ba99" class="">👉 Nhớ:電気, 配電盤, 変電所</p></div><div style="display:contents" dir="auto"><p id="2812f178-c9bf-83ff-93fb-01c132ac800e" class="">➡️ → 電気工事</p></div><div style="display:contents" dir="auto"><p id="ed72f178-c9bf-8205-8e7f-81c71d2aa566" class="">⚠️ ④ Lưu ý an toàn (hay ra thi)<br/>感電事故（かんでんじこ）＝ tai nạn điện giật<br/>作業前（さぎょうまえ）は停電（ていでん）確認（かくにん）<br/>→ Trước khi làm phải kiểm tra ngắt điện<br/>📝 ⑤ Trắc nghiệm (ngắn – sát đề)<br/>Câu 1</p></div><div style="display:contents" dir="auto"><p id="f542f178-c9bf-827b-a102-01c26edf0182" class="">電気工事（でんきこうじ）の内容（ないよう）はどれか？</p></div><div style="display:contents" dir="auto"><p id="3502f178-c9bf-82e0-81ca-81b391e554e6" class="">A. 電気（でんき）を供給（きょうきゅう）する<br/>B. 水（みず）を流（なが）す<br/>C. 土（つち）を掘（ほ）る</p></div><div style="display:contents" dir="auto"><p id="3fc2f178-c9bf-83b1-880f-8138f0ce2a39" class="">👉 Đáp án: A</p></div><div style="display:contents" dir="auto"><p id="6ff2f178-c9bf-83a3-84b2-8181c90f9b6c" class="">Câu 2</p></div><div style="display:contents" dir="auto"><p id="fea2f178-c9bf-82f0-9302-811448253c52" class="">建物内（たてものない）で電気（でんき）を分配（ぶんぱい）する設備（せつび）はどれか？</p></div><div style="display:contents" dir="auto"><p id="ac02f178-c9bf-82a4-b369-81674066e927" class="">A. 配電盤（はいでんばん）<br/>B. ダンプトラック<br/>C. クレーン</p></div><div style="display:contents" dir="auto"><p id="a542f178-c9bf-833e-ad29-8169394607b3" class="">👉 Đáp án: A</p></div><div style="display:contents" dir="auto"><p id="5572f178-c9bf-8366-bceb-812f5ebee757" class="">Câu 3 (cực hay)</p></div><div style="display:contents" dir="auto"><p id="0a02f178-c9bf-82dd-9c54-811449a2b9b6" class="">電気工事（でんきこうじ）で注意（ちゅうい）する事故（じこ）はどれか？</p></div><div style="display:contents" dir="auto"><p id="2202f178-c9bf-8268-921f-8135513860b9" class="">A. 火災（かさい）<br/>B. 感電事故（かんでんじこ）<br/>C. 洪水（こうずい）</p></div><div style="display:contents" dir="auto"><p id="a662f178-c9bf-8246-b8f6-81be6f171698" class="">👉 Đáp án: B</p></div><div style="display:contents" dir="auto"><p id="12e2f178-c9bf-82a4-a2df-013737ee5bd5" class="">Câu 4 (an toàn)</p></div><div style="display:contents" dir="auto"><p id="0ea2f178-c9bf-82f7-9517-01e5ff0fbbc2" class="">作業前（さぎょうまえ）に必要（ひつよう）なことはどれか？</p></div><div style="display:contents" dir="auto"><p id="ba42f178-c9bf-83db-8634-81d8a657aa69" class="">A. 水（みず）を飲（の）む<br/>B. 停電（ていでん）を確認（かくにん）する<br/>C. 走（はし）る</p></div><div style="display:contents" dir="auto"><p id="f812f178-c9bf-82d7-be9a-81b4521f07e6" class="">👉 Đáp án: B</p></div><div style="display:contents" dir="auto"><p id="aba2f178-c9bf-835f-91aa-01a852050fac" class="">📚 TỪ VỰNG<br/>電気工事	でんきこうじ	Thi công điện<br/>発電所	はつでんしょ	Nhà máy điện<br/>送電線路	そうでんせんろ	Đường dây truyền tải<br/>変電所	へんでんしょ	Trạm biến áp<br/>電柱	でんちゅう	Cột điện<br/>地中	ちちゅう	Dưới lòng đất<br/>配電盤	はいでんばん	Tủ điện<br/>供給	きょうきゅう	Cung cấp<br/>感電事故	かんでんじこ	Tai nạn điện giật<br/>停電	ていでん	Mất điện / ngắt điện<br/>確認	かくにん	Kiểm tra<br/>作業前	さぎょうまえ	Trước khi làm việc</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="be42f178-c9bf-83dd-ae3f-016be7d4c7f6" class="toggle"><li><details open=""><summary><strong>Thi công khí ga đô thị 都市ガス工事（としがすこうじ）</strong></summary><div style="display:contents" dir="auto"><p id="1a02f178-c9bf-83c5-8565-01f07414353b" class=""><strong>🧾 ① Nội dung</strong><br/>液体天然ガス（えきたいてんねんがす）はタンクで運（はこ）ばれ、貯蔵タンクに入（い）れられる<br/>→ Khí gas hóa lỏng được vận chuyển và chứa trong bồn<br/>ガスは地中（ちちゅう）のガス管（かん）を通（とお）って送（おく）られる<br/>→ Gas được dẫn qua đường ống dưới đất<br/>途中（とちゅう）で気化（きか）・臭（にお）い付（づ）けされる<br/>→ Được hóa hơi và tạo mùi<br/>ガスホルダーに貯（た）められ、圧力（あつりょく）を調整（ちょうせい）しながら供給（きょうきゅう）される<br/>→ Được chứa và điều chỉnh áp suất trước khi cấp đến nơi sử dụng</p></div><div style="display:contents" dir="auto"><p id="32f2f178-c9bf-83ed-8a2b-010671124a16" class="">➡️ まとめ<br/>ガスを管（かん）で送（おく）って使（つか）えるようにする工事<br/>→ Thi công hệ thống gas</p></div><div style="display:contents" dir="auto"><p id="afd2f178-c9bf-8288-9751-010932eff8dd" class=""><strong>🧠 ② Giải thích dễ hiểu</strong></p></div><div style="display:contents" dir="auto"><p id="ba22f178-c9bf-8345-94f1-01b009328980" class="">Gas đi theo đường:</p></div><div style="display:contents" dir="auto"><p id="4672f178-c9bf-8201-b219-01a9ae80642a" class="">タンク → ガス管 → ガスホルダー → 建物</p></div><div style="display:contents" dir="auto"><p id="b192f178-c9bf-823c-b727-011ac237632b" class="">👉 都市ガス工事 = làm hệ thống dẫn gas</p></div><div style="display:contents" dir="auto"><p id="fac2f178-c9bf-820f-801c-01ce4e4fe416" class=""><strong>🎯 ③ Dấu hiệu đi thi</strong></p></div><div style="display:contents" dir="auto"><p id="4472f178-c9bf-82a2-b09a-019102946928" class="">👉 Nhớ:</p></div><div style="display:contents" dir="auto"><p id="96d2f178-c9bf-8332-8e15-0174dbf246b3" class="">ガス<br/>管（かん）＝ ống<br/>圧力（あつりょく）</p></div><div style="display:contents" dir="auto"><p id="82d2f178-c9bf-83c8-9e32-01f3d326189d" class="">➡️ → 都市ガス工事</p></div><div style="display:contents" dir="auto"><p id="ad52f178-c9bf-8287-a281-0117a201c0f3" class="">⚠️ ④ Lưu ý (hay ra thi)<br/>ガス漏れ（がすもれ）＝ rò gas<br/>👉 rất nguy hiểm → dễ gây cháy nổ<br/>📝 ⑤ Trắc nghiệm (ngắn – sát đề)<br/>Câu 1</p></div><div style="display:contents" dir="auto"><p id="a902f178-c9bf-8259-ad47-81b9b37836c3" class="">都市ガス工事（としがすこうじ）の内容（ないよう）はどれか？</p></div><div style="display:contents" dir="auto"><p id="2d92f178-c9bf-8329-9249-81cb609cd35e" class="">A. ガスを供給（きょうきゅう）する<br/>B. 水（みず）を流（なが）す<br/>C. 電気（でんき）を送（おく）る</p></div><div style="display:contents" dir="auto"><p id="da82f178-c9bf-823e-bce8-01e7172e427b" class="">👉 Đáp án: A</p></div><div style="display:contents" dir="auto"><p id="7dc2f178-c9bf-83c0-a923-81799e568cc8" class="">Câu 2</p></div><div style="display:contents" dir="auto"><p id="a402f178-c9bf-838d-8028-01e10a803807" class="">ガスはどこを通（とお）って運（はこ）ばれるか？</p></div><div style="display:contents" dir="auto"><p id="8b72f178-c9bf-838a-a6b8-012b5df4ccd5" class="">A. クレーン<br/>B. ガス管（かん）<br/>C. 配電盤（はいでんばん）</p></div><div style="display:contents" dir="auto"><p id="f072f178-c9bf-82be-9e4b-81be5f674464" class="">👉 Đáp án: B</p></div><div style="display:contents" dir="auto"><p id="0a12f178-c9bf-8295-ac75-014f3406a6e9" class="">Câu 3 (cực hay)</p></div><div style="display:contents" dir="auto"><p id="8382f178-c9bf-839e-a614-81ea2ce5f028" class="">ガスの供給（きょうきゅう）で重要（じゅうよう）なものはどれか？</p></div><div style="display:contents" dir="auto"><p id="c5b2f178-c9bf-83a3-a968-01d4038ec551" class="">A. 色（いろ）<br/>B. 圧力（あつりょく）<br/>C. 音（おと）</p></div><div style="display:contents" dir="auto"><p id="0d62f178-c9bf-8220-94a7-81db93b31ad0" class="">👉 Đáp án: B</p></div><div style="display:contents" dir="auto"><p id="be82f178-c9bf-83e8-ad66-81a6dd9885d8" class="">Câu 4 (an toàn)</p></div><div style="display:contents" dir="auto"><p id="be12f178-c9bf-83ab-b737-81c7cb5aa5e9" class="">都市ガス工事（としがすこうじ）で注意（ちゅうい）する事故（じこ）はどれか？</p></div><div style="display:contents" dir="auto"><p id="85f2f178-c9bf-82dd-9926-018a42a2e152" class="">A. 感電（かんでん）<br/>B. ガス漏れ（がすもれ）<br/>C. 洪水（こうずい）</p></div><div style="display:contents" dir="auto"><p id="d1c2f178-c9bf-82fe-996f-8178eb0b51da" class="">👉 Đáp án: B</p></div><div style="display:contents" dir="auto"><p id="cea2f178-c9bf-8289-95a0-81ab9c1b2942" class="">📚 TỪ VỰNG<br/>都市ガス工事	としがすこうじ	Thi công gas đô thị<br/>液体天然ガス	えきたいてんねんがす	Khí gas hóa lỏng<br/>貯蔵タンク	ちょぞうたんく	Bồn chứa<br/>ガス管	がすかん	Ống dẫn gas<br/>地中	ちちゅう	Dưới lòng đất<br/>気化	きか	Hóa hơi<br/>臭い付け	においつけ	Tạo mùi<br/>ガスホルダー	がすほるだー	Bồn chứa gas<br/>圧力	あつりょく	Áp suất<br/>調整	ちょうせい	Điều chỉnh<br/>供給	きょうきゅう	Cung cấp<br/>ガス漏れ	がすもれ	Rò gas</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="7d52f178-c9bf-8374-90d3-012104af8ae7" class="toggle"><li><details open=""><summary><strong>Thi công cấp thoát nước 上下水道工事（じょうげすいどうこうじ）</strong></summary><div style="display:contents" dir="auto"><p id="35a2f178-c9bf-8294-8b55-81b45646f3ae" class=""><strong>① Nội dung </strong><br/>🔹 上水道工事（じょうすいどうこうじ）<br/>河川（かせん）などから水（みず）を取（と）り、浄水場（じょうすいじょう）で水（みず）をきれいにする<br/>→ Lấy nước từ sông, xử lý thành nước sạch<br/>配水池（はいすいち）に貯（た）めて、配水管（はいすいかん）で各家庭（かくかてい）に送（おく）る<br/>→ Trữ nước rồi dẫn qua đường ống đến từng nhà<br/>🔹 下水道工事（げすいどうこうじ）<br/>建物内（たてものない）の汚水（おすい）を下水道管（げすいどうかん）で集（あつ）める<br/>→ Thu gom nước bẩn<br/>下水処理場（げすいしょりじょう）で処理（しょり）してから放流（ほうりゅう）する<br/>→ Xử lý rồi xả ra môi trường</p></div><div style="display:contents" dir="auto"><p id="36c2f178-c9bf-8212-963a-81f52dc005bc" class="">➡️ まとめ<br/>水（みず）を送（おく）る（上水）＋汚水（おすい）を処理（しょり）する（下水）工事<br/>→ Thi công cấp nước + thoát nước</p></div><div style="display:contents" dir="auto"><p id="e012f178-c9bf-82d1-bc7c-811668f61108" class=""><strong>🧠 ② Giải thích dễ hiểu</strong></p></div><div style="display:contents" dir="auto"><p id="9d92f178-c9bf-82fa-bc96-8152f5688756" class="">上水 → nước sạch đi vào<br/>下水 → nước bẩn đi ra</p></div><div style="display:contents" dir="auto"><p id="2862f178-c9bf-83e7-8925-012bb2fa00f9" class="">👉 2 cái ngược nhau</p></div><div style="display:contents" dir="auto"><p id="aaf2f178-c9bf-83b5-9681-814a763c2c5d" class=""><strong>🎯 ③ Dấu hiệu đi thi</strong></p></div><div style="display:contents" dir="auto"><p id="2a42f178-c9bf-832a-8f5c-017a197dd361" class="">👉 Nhớ:</p></div><div style="display:contents" dir="auto"><p id="e612f178-c9bf-8336-a8f4-01f6c7dd9311" class="">上水＝ sạch<br/>下水＝ bẩn<br/>配水管＝ ống nước<br/><strong>📝 ④ Trắc nghiệm (ngắn – sát đề)</strong><br/>Câu 1</p></div><div style="display:contents" dir="auto"><p id="5c72f178-c9bf-8386-847c-817a089df97c" class="">上水道工事（じょうすいどうこうじ）の内容（ないよう）はどれか？</p></div><div style="display:contents" dir="auto"><p id="80b2f178-c9bf-83e5-9681-01973e1c651b" class="">A. 汚水（おすい）を集（あつ）める<br/>B. 水（みず）をきれいにして供給（きょうきゅう）する<br/>C. 電気（でんき）を送（おく）る</p></div><div style="display:contents" dir="auto"><p id="5902f178-c9bf-82d8-b0fa-011497daf2fd" class="">👉 Đáp án: B</p></div><div style="display:contents" dir="auto"><p id="5532f178-c9bf-829c-a8fb-0157228874c5" class="">Câu 2</p></div><div style="display:contents" dir="auto"><p id="4b62f178-c9bf-824e-9b82-013c0c23b26e" class="">下水道工事（げすいどうこうじ）の目的（もくてき）はどれか？</p></div><div style="display:contents" dir="auto"><p id="16e2f178-c9bf-83eb-a561-013de3dc2728" class="">A. 水（みず）を飲（の）む<br/>B. 汚水（おすい）を処理（しょり）する<br/>C. ガスを送（おく）る</p></div><div style="display:contents" dir="auto"><p id="a9a2f178-c9bf-83ff-aad0-010ab0dbe117" class="">👉 Đáp án: B</p></div><div style="display:contents" dir="auto"><p id="1a02f178-c9bf-83f7-a134-81c1112c94f3" class="">Câu 3 (so sánh)</p></div><div style="display:contents" dir="auto"><p id="4d72f178-c9bf-83cc-b077-81cdebcc1848" class="">次（つぎ）のうち正（ただ）しいものはどれか？</p></div><div style="display:contents" dir="auto"><p id="0382f178-c9bf-831b-8018-01276ee3f378" class="">A. 上水＝汚水<br/>B. 下水＝きれいな水<br/>C. 上水＝きれいな水</p></div><div style="display:contents" dir="auto"><p id="dac2f178-c9bf-83f6-a7be-01cfd5a3ad64" class="">👉 Đáp án: C</p></div><div style="display:contents" dir="auto"><p id="d132f178-c9bf-82b9-8b9e-012771046d9a" class="">Câu 4 (hay ra)</p></div><div style="display:contents" dir="auto"><p id="e622f178-c9bf-8333-a224-816be9df6291" class="">水（みず）を運（はこ）ぶ管（かん）はどれか？</p></div><div style="display:contents" dir="auto"><p id="9192f178-c9bf-8283-84a5-81c402a55260" class="">A. 配水管（はいすいかん）<br/>B. クレーン<br/>C. ボルト</p></div><div style="display:contents" dir="auto"><p id="def2f178-c9bf-8303-8a98-01b1a00be735" class="">👉 Đáp án: A</p></div><div style="display:contents" dir="auto"><p id="8c52f178-c9bf-83a9-910f-01e0ab0dee4c" class="">📚 TỪ VỰNG<br/>上下水道工事	じょうげすいどうこうじ	Thi công cấp thoát nước<br/>上水道	じょうすいどう	Cấp nước sạch<br/>下水道	げすいどう	Thoát nước bẩn<br/>河川	かせん	Sông<br/>浄水場	じょうすいじょう	Nhà máy nước sạch<br/>配水池	はいすいち	Bể chứa nước<br/>配水管	はいすいかん	Ống cấp nước<br/>給水	きゅうすい	Cấp nước<br/>汚水	おすい	Nước bẩn<br/>下水道管	げすいどうかん	Ống thoát nước<br/>下水処理場	げすいしょりじょう	Nhà máy xử lý nước thải<br/>処理	しょり	Xử lý<br/>放流	ほうりゅう	Xả ra<br/>引き込む	ひきこむ	Dẫn vào</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="56a2f178-c9bf-8267-9791-81983a824d0d" class="toggle"><li><details open=""><summary><strong>Thi công viễn thông 電気通信工事（でんきつうしんこうじ）</strong></summary><div style="display:contents" dir="auto"><p id="df72f178-c9bf-837b-bc34-013a3e6cf4f1" class=""><strong>① Nội dung </strong><br/>電話（でんわ）やインターネットなどの情報（じょうほう）を伝（つた）えるネットワークを作（つく）る<br/>→ Xây dựng mạng truyền thông (điện thoại, internet)<br/>有線（ゆうせん）と無線（むせん）の方法（ほうほう）がある<br/>→ Có truyền bằng dây và không dây<br/>通信（つうしん）ケーブル（メタル・光（ひかり）ファイバー）を使（つか）う<br/>→ Dùng cáp kim loại và cáp quang<br/>ケーブルを通（とお）すために管路（かんろ）やマンホールを作（つく）る<br/>→ Làm đường ống, hố kỹ thuật để luồn cáp</p></div><div style="display:contents" dir="auto"><p id="6582f178-c9bf-825b-bcae-81ec79f3844c" class="">➡️ まとめ<br/>通信（つうしん）ネットワークを作（つく）る工事<br/>→ Thi công hệ thống viễn thông</p></div><div style="display:contents" dir="auto"><p id="10d2f178-c9bf-82fe-81a6-0196752c39eb" class="">🧠 ② Giải thích dễ hiểu</p></div><div style="display:contents" dir="auto"><p id="1962f178-c9bf-83e5-b920-81a4706315d2" class="">Internet, điện thoại → phải có dây/cáp<br/>→ kéo dây, làm ống, kết nối</p></div><div style="display:contents" dir="auto"><p id="3b12f178-c9bf-829a-8040-81ec48de33a0" class="">👉 đó là 電気通信工事</p></div><div style="display:contents" dir="auto"><p id="8bb2f178-c9bf-82cf-83d5-81e23e2853bd" class="">🎯 ③ Dấu hiệu đi thi</p></div><div style="display:contents" dir="auto"><p id="8d42f178-c9bf-823d-bb5d-016f573bde9e" class="">👉 Nhớ:</p></div><div style="display:contents" dir="auto"><p id="e962f178-c9bf-8273-a358-012429b62207" class="">通信<br/>ケーブル<br/>インターネット</p></div><div style="display:contents" dir="auto"><p id="adb2f178-c9bf-83cf-b5c3-81cc9e056a0a" class="">➡️ → 電気通信工事</p></div><div style="display:contents" dir="auto"><p id="c622f178-c9bf-83d0-8cd1-01fb65551de6" class="">📝 ④ Trắc nghiệm (ngắn)<br/>Câu 1</p></div><div style="display:contents" dir="auto"><p id="6352f178-c9bf-83ae-a9f8-8110f0b90a4e" class="">電気通信工事（でんきつうしんこうじ）の内容（ないよう）はどれか？</p></div><div style="display:contents" dir="auto"><p id="c542f178-c9bf-8311-9e4c-81067891e5c7" class="">A. 水（みず）を流（なが）す<br/>B. 情報（じょうほう）を伝（つた）える<br/>C. 土（つち）を掘（ほ）る</p></div><div style="display:contents" dir="auto"><p id="8c42f178-c9bf-82a6-8e63-81d99a2efb12" class="">👉 Đáp án: B</p></div><div style="display:contents" dir="auto"><p id="66b2f178-c9bf-82a5-bd56-01ab03da615a" class="">Câu 2</p></div><div style="display:contents" dir="auto"><p id="e2b2f178-c9bf-83cd-9288-81f57a57f4d8" class="">通信（つうしん）に使（つか）われるものはどれか？</p></div><div style="display:contents" dir="auto"><p id="4192f178-c9bf-8240-afe6-8121845c7e53" class="">A. ケーブル<br/>B. クレーン<br/>C. ダンプ</p></div><div style="display:contents" dir="auto"><p id="d5a2f178-c9bf-8296-b4bd-817826d7db9c" class="">👉 Đáp án: A</p></div><div style="display:contents" dir="auto"><p id="2742f178-c9bf-82d3-b0b4-81d772d3abc1" class="">Câu 3 (hay ra)</p></div><div style="display:contents" dir="auto"><p id="1942f178-c9bf-820f-bcbf-81add705dc4d" class="">最近（さいきん）よく使（つか）われるケーブルはどれか？</p></div><div style="display:contents" dir="auto"><p id="2cc2f178-c9bf-830e-9d17-81f42f255c4d" class="">A. 木（き）<br/>B. 光（ひかり）ファイバーケーブル<br/>C. 石（いし）</p></div><div style="display:contents" dir="auto"><p id="4bc2f178-c9bf-822a-aa38-8111436717a1" class="">👉 Đáp án: B<br/></p></div><div style="display:contents" dir="auto"><p id="3fc2f178-c9bf-83b0-b7cf-810835b068cc" class="">👉 Đáp án: A</p></div><div style="display:contents" dir="auto"><p id="f342f178-c9bf-834a-9932-81a1b9074e14" class="">📚 TỪ VỰNG (copy bảng)<br/>電気通信工事	でんきつうしんこうじ	Thi công viễn thông<br/>情報	じょうほう	Thông tin<br/>通信	つうしん	Viễn thông<br/>有線	ゆうせん	Có dây<br/>無線	むせん	Không dây<br/>通信ケーブル	つうしんけーぶる	Cáp viễn thông<br/>光ファイバー	ひかりふぁいばー	Cáp quang<br/>管路	かんろ	Đường ống<br/>マンホール	まんほーる	Hố kỹ thuật<br/>設備工事	せつびこうじ	Thi công thiết bị<br/>設備	せつび	Thiết bị<br/>照明	しょうめい	Chiếu sáng<br/>電気設備	でんきせつび	Thiết bị điện<br/>空調	くうちょう	Điều hòa<br/>給排水	きゅうはいすい	Cấp thoát nước<br/>設置	せっち	Lắp đặt</p></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="f482f178-c9bf-82a8-a94b-014668f1113a" class="toggle"><li><details open=""><summary><mark class="highlight-red"><strong>(2) Thi công lắp đặt trang thiết bị</strong></mark></summary><div style="display:contents" dir="auto"><p id="c672f178-c9bf-821d-8821-818785b9315a" class="">建物（たてもの）で生活（せいかつ）に必要（ひつよう）な設備（せつび）を設置（せっち）する工事（こうじ）<br/>→ Lắp đặt các thiết bị cần thiết để sinh hoạt trong nhà<br/>照明（しょうめい）・電気製品（でんきせいひん）・空調（くうちょう）・給排水（きゅうはいすい）設備などがある<br/>→ Bao gồm: đèn, điện, điều hòa, nước</p></div><div style="display:contents" dir="auto"><ul id="e352f178-c9bf-8327-a882-01412e4b6ae4" class="toggle"><li><details open=""><summary><strong>Thi công thiết bị điều hòa không khí làm mát冷凍空調設備工事（れいとうくうちょうせつびこうじ）</strong></summary><div style="display:contents" dir="auto"><p id="a012f178-c9bf-82cb-b05a-81e250ca87cf" class="">① Nội dung (song ngữ – ngắn gọn)<br/>温度（おんど）・湿度（しつど）を調整（ちょうせい）する設備（せつび）を設置（せっち）する<br/>→ Lắp đặt thiết bị điều chỉnh nhiệt độ và độ ẩm<br/>空気（くうき）を清浄（せいじょう）にする<br/>→ Làm sạch không khí</p></div><div style="display:contents" dir="auto"><p id="9302f178-c9bf-8375-b8f9-011577254791" class="">➡️ まとめ<br/>室内（しつない）を快適（かいてき）にするための空調設備工事<br/>→ Thi công điều hòa không khí</p></div><div style="display:contents" dir="auto"><p id="1102f178-c9bf-82e2-8137-01e753b8aa5b" class="">🧠 ② Giải thích dễ hiểu</p></div><div style="display:contents" dir="auto"><p id="1ee2f178-c9bf-83ac-bbce-81bbf8c1c64a" class="">Điều hòa = làm mát + lọc không khí</p></div><div style="display:contents" dir="auto"><p id="d282f178-c9bf-82f4-987b-010e9bf5094f" class="">👉 để ở trong nhà thoải mái</p></div><div style="display:contents" dir="auto"><p id="9632f178-c9bf-8297-b982-8119a21672a2" class="">🎯 ③ Dấu hiệu đi thi</p></div><div style="display:contents" dir="auto"><p id="5182f178-c9bf-83e3-bac5-81764241b151" class="">👉 Nhớ:</p></div><div style="display:contents" dir="auto"><p id="c2f2f178-c9bf-8211-856a-815a8f117f80" class="">温度<br/>湿度<br/>空気</p></div><div style="display:contents" dir="auto"><p id="1422f178-c9bf-83df-8275-815cf11a5339" class="">➡️ → 空調設備</p></div><div style="display:contents" dir="auto"><p id="3e52f178-c9bf-8270-93a5-8153de2f4305" class="">📝 ④ Trắc nghiệm (ngắn)<br/>Câu 1</p></div><div style="display:contents" dir="auto"><p id="a3b2f178-c9bf-82ac-a05e-01769c8a9f57" class="">冷凍空調設備工事（れいとうくうちょうせつびこうじ）の目的（もくてき）はどれか？</p></div><div style="display:contents" dir="auto"><p id="df32f178-c9bf-83e8-aa11-010ae6e4715f" class="">A. 温度（おんど）を調整（ちょうせい）する<br/>B. 土（つち）を掘（ほ）る<br/>C. 水（みず）を流（なが）す</p></div><div style="display:contents" dir="auto"><p id="dd32f178-c9bf-82d9-8306-8110685fce67" class="">👉 Đáp án: A</p></div><div style="display:contents" dir="auto"><p id="5702f178-c9bf-82ae-9120-015f8020b770" class="">Câu 2</p></div><div style="display:contents" dir="auto"><p id="bce2f178-c9bf-83cd-b3dc-818f48825c0f" class="">空調設備（くうちょうせつび）の役割（やくわり）はどれか？</p></div><div style="display:contents" dir="auto"><p id="9452f178-c9bf-83ce-a2e8-81c696e53bd0" class="">A. 空気（くうき）をきれいにする<br/>B. ガスを送（おく）る<br/>C. 電気を作る</p></div><div style="display:contents" dir="auto"><p id="b622f178-c9bf-83f4-8404-8105bf2d26d2" class="">👉 Đáp án: A</p></div><div style="display:contents" dir="auto"><p id="2e12f178-c9bf-82ae-a84e-01c1d1dcd570" class="">📚 TỪ VỰNG<br/>冷凍空調設備工事	れいとうくうちょうせつびこうじ	Thi công điều hòa không khí<br/>温度	おんど	Nhiệt độ<br/>湿度	しつど	Độ ẩm<br/>調整	ちょうせい	Điều chỉnh<br/>空気	くうき	Không khí<br/>清浄	せいじょう	Làm sạch<br/>空調設備	くうちょうせつび	Hệ thống điều hòa<br/>快適	かいてき	Thoải mái<br/>室内	しつない	Trong phòng</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2ad2f178-c9bf-826a-b15a-0196d7e64b51" class="toggle"><li><details open=""><summary><strong>Thi công thiết bị vệ sinh cấp thoát nước給排水衛生設備工事（きゅうはいすいえいせいせつびこうじ）</strong></summary><div style="display:contents" dir="auto"><p id="f262f178-c9bf-83df-a73b-8109ba49f302" class="">① Nội dung (song ngữ – ngắn gọn)<br/>水（みず）やお湯（ゆ）を用（もち）いて、環境（かんきょう）を衛生的（えいせいてき）に保（たも）つための設備（せつび）を設置（せっち）する<br/>→ Lắp đặt thiết bị sử dụng nước/nước nóng để giữ môi trường sạch<br/>給水（きゅうすい）・排水（はいすい）・ガスなどの配管（はいかん）や、水（みず）を供給（きょうきゅう）する器具（きぐ）を設置（せっち）する<br/>→ Lắp ống cấp nước, thoát nước, gas và thiết bị cấp nước</p></div><div style="display:contents" dir="auto"><p id="0492f178-c9bf-836f-b8fe-019a75ed01ba" class="">➡️ まとめ<br/>水（みず）まわりの設備（せつび）を整（ととの）える工事<br/>→ Thi công hệ thống nước – vệ sinh</p></div><div style="display:contents" dir="auto"><p id="0a02f178-c9bf-8310-a6b5-01bfd5a048b0" class="">🧠 ② Giải thích dễ hiểu</p></div><div style="display:contents" dir="auto"><p id="8732f178-c9bf-8325-a671-0105bca47db3" class="">Nước vào (給水) + nước ra (排水) + nước nóng</p></div><div style="display:contents" dir="auto"><p id="f4a2f178-c9bf-826a-b9bc-019a4bcf1cc1" class="">👉 tất cả liên quan nước → 給排水設備</p></div><div style="display:contents" dir="auto"><p id="5502f178-c9bf-8203-bd7b-8184a5ace1f9" class="">🎯 ③ Dấu hiệu đi thi</p></div><div style="display:contents" dir="auto"><p id="30b2f178-c9bf-83ce-8799-01cc8f500b27" class="">👉 Nhớ:</p></div><div style="display:contents" dir="auto"><p id="51d2f178-c9bf-82a1-ac77-0187b28b1c67" class="">給水<br/>排水<br/>配管</p></div><div style="display:contents" dir="auto"><p id="1ce2f178-c9bf-82cb-87a3-8132d88b97f1" class="">➡️ → 給排水衛生設備工事</p></div><div style="display:contents" dir="auto"><p id="4ab2f178-c9bf-8292-bf51-0124b3159dfc" class="">📝 ④ Trắc nghiệm (ngắn)<br/>Câu 1</p></div><div style="display:contents" dir="auto"><p id="2c02f178-c9bf-820b-a608-01357e0ec479" class="">給排水衛生設備工事（きゅうはいすいえいせいせつびこうじ）の内容（ないよう）はどれか？</p></div><div style="display:contents" dir="auto"><p id="c792f178-c9bf-82f5-bea2-018bc2fe25ba" class="">A. 水（みず）を使（つか）う設備（せつび）を設置する<br/>B. 電気を送る<br/>C. 土を掘る</p></div><div style="display:contents" dir="auto"><p id="b932f178-c9bf-827f-aa31-81eef6d0553c" class="">👉 Đáp án: A</p></div><div style="display:contents" dir="auto"><p id="2472f178-c9bf-8303-a7cb-81a75e519147" class="">Câu 2</p></div><div style="display:contents" dir="auto"><p id="8572f178-c9bf-83d9-a7b8-8195f0b3e82d" class="">給排水（きゅうはいすい）とは何（なに）か？</p></div><div style="display:contents" dir="auto"><p id="8ab2f178-c9bf-82cf-8e72-81fc1b366a01" class="">A. 電気<br/>B. 水（みず）の供給（きょうきゅう）と排出（はいしゅつ）<br/>C. ガス</p></div><div style="display:contents" dir="auto"><p id="7372f178-c9bf-83fa-ae97-81eeb98518cf" class="">👉 Đáp án: B</p></div><div style="display:contents" dir="auto"><p id="7692f178-c9bf-82a1-a1a3-01f4de8f9f45" class="">📚 TỪ VỰNG<br/>給排水衛生設備工事	きゅうはいすいえいせいせつびこうじ	Thi công hệ thống cấp thoát nước vệ sinh<br/>給水	きゅうすい	Cấp nước<br/>排水	はいすい	Thoát nước<br/>配管	はいかん	Đường ống<br/>器具	きぐ	Thiết bị<br/>供給	きょうきゅう	Cung cấp<br/>水	みず	Nước<br/>お湯	おゆ	Nước nóng<br/>衛生的	えいせいてき	Vệ sinh<br/>環境	かんきょう	Môi trường</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="1872f178-c9bf-83e6-af3f-01c8a707b491" class="toggle"><li><details open=""><summary><strong>Thi công cách nhiệt, giữ lạnh 保温保冷工事（ほおんほれいこうじ）</strong></summary><div style="display:contents" dir="auto"><p id="6d92f178-c9bf-8349-9925-815646e21c4e" class="">① Nội dung<br/>断熱（だんねつ）・保温（ほおん）・保冷（ほれい）・防露（ぼうろ）が必要（ひつよう）な配管（はいかん）や設備（せつび）に関（かん）する工事（こうじ）<br/>→ Thi công cho đường ống, thiết bị cần cách nhiệt, giữ nóng/lạnh, chống đọng nước</p></div><div style="display:contents" dir="auto"><p id="5642f178-c9bf-8299-8926-01beb5d94f38" class="">➡️ まとめ<br/>温度（おんど）を保（たも）つための工事<br/>→ Thi công giữ nhiệt (nóng/lạnh)</p></div><div style="display:contents" dir="auto"><p id="4492f178-c9bf-8264-922f-819db8ac6fa9" class="">🧠 ② Giải thích dễ hiểu</p></div><div style="display:contents" dir="auto"><p id="2172f178-c9bf-83e6-b834-01cf12cc0a7c" class="">Ống nước nóng → phải giữ nóng<br/>Ống lạnh → phải giữ lạnh</p></div><div style="display:contents" dir="auto"><p id="3542f178-c9bf-824f-83da-017418955dee" class="">👉 bọc cách nhiệt = 保温保冷工事</p></div><div style="display:contents" dir="auto"><p id="0772f178-c9bf-83d9-8137-0199b58727ce" class="">🎯 ③ Dấu hiệu đi thi</p></div><div style="display:contents" dir="auto"><p id="f9e2f178-c9bf-8346-a4fc-819510ee807a" class="">👉 Nhớ:</p></div><div style="display:contents" dir="auto"><p id="a862f178-c9bf-833c-8e70-018f131af769" class="">保温<br/>保冷<br/>断熱</p></div><div style="display:contents" dir="auto"><p id="b8b2f178-c9bf-8358-9a30-810cb8cf2c28" class="">➡️ → 保温保冷工事</p></div><div style="display:contents" dir="auto"><p id="4732f178-c9bf-827b-ac77-81e46e5b14b2" class="">📝 ④ Trắc nghiệm (ngắn)<br/>Câu 1</p></div><div style="display:contents" dir="auto"><p id="46c2f178-c9bf-831f-b8fc-81cfe4b02713" class="">保温保冷工事（ほおんほれいこうじ）の目的（もくてき）はどれか？</p></div><div style="display:contents" dir="auto"><p id="31f2f178-c9bf-8294-ad7b-810b07f81d18" class="">A. 温度（おんど）を保（たも）つ<br/>B. 電気を送る<br/>C. 水を流す</p></div><div style="display:contents" dir="auto"><p id="cc82f178-c9bf-82a7-a089-01d343c0eae2" class="">👉 Đáp án: A</p></div><div style="display:contents" dir="auto"><p id="35c2f178-c9bf-83b3-be31-818b5bb4b042" class="">Câu 2</p></div><div style="display:contents" dir="auto"><p id="4322f178-c9bf-82c8-9aaa-81ee47eb8f2c" class="">保温保冷工事（ほおんほれいこうじ）に関係（かんけい）するものはどれか？</p></div><div style="display:contents" dir="auto"><p id="1372f178-c9bf-8358-99d3-813be1fec0fe" class="">A. 配管（はいかん）<br/>B. クレーン<br/>C. ダンプ</p></div><div style="display:contents" dir="auto"><p id="0b52f178-c9bf-821f-8383-0190979946bd" class="">👉 Đáp án: A</p></div><div style="display:contents" dir="auto"><p id="ae32f178-c9bf-825c-95e4-81d9245bab2e" class="">📚 TỪ VỰNG<br/>保温保冷工事	ほおんほれいこうじ	Thi công cách nhiệt giữ nóng/lạnh<br/>断熱	だんねつ	Cách nhiệt<br/>保温	ほおん	Giữ nóng<br/>保冷	ほれい	Giữ lạnh<br/>防露	ぼうろ	Chống ngưng tụ<br/>配管	はいかん	Đường ống<br/>設備	せつび	Thiết bị<br/>温度	おんど	Nhiệt độ<br/>保つ	たもつ	Giữ</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="a512f178-c9bf-8289-8fa0-01ad673676a7" class="toggle"><li><details open=""><summary><strong>Thi công thiết bị chữa cháy 消防設備工事（しょうぼうせつびこうじ）</strong></summary><div style="display:contents" dir="auto"><p id="50e2f178-c9bf-833a-b585-819e6220e060" class="">① Nội dung (song ngữ – ngắn gọn)<br/>火災（かさい）から人（ひと）や建物（たてもの）を守（まも）るための設備（せつび）を設置（せっち）する<br/>→ Lắp đặt thiết bị để bảo vệ người và công trình khỏi hỏa hoạn<br/>火災（かさい）を検知（けんち）して通知（つうち）する設備（せつび）<br/>→ Thiết bị phát hiện và báo cháy（火災受信機（かさいじゅしんき））<br/>火災（かさい）の熱（ねつ）で作動（さどう）するスプリンクラー<br/>→ Đầu phun nước tự động khi có cháy<br/>消火（しょうか）用（よう）の水（みず）を供給（きょうきゅう）する消火ポンプ<br/>→ Máy bơm cấp nước chữa cháy</p></div><div style="display:contents" dir="auto"><p id="fa72f178-c9bf-8288-af54-8163c749152c" class="">➡️ まとめ<br/>火災（かさい）を防（ふせ）いで対応（たいおう）する設備工事<br/>→ Thi công hệ thống phòng cháy chữa cháy</p></div><div style="display:contents" dir="auto"><p id="f382f178-c9bf-8321-9502-018bb999949b" class="">🧠 ② Giải thích dễ hiểu</p></div><div style="display:contents" dir="auto"><p id="b9b2f178-c9bf-82ac-b346-0158b678146d" class="">Cháy → phát hiện → báo → phun nước → dập lửa</p></div><div style="display:contents" dir="auto"><p id="3dc2f178-c9bf-8275-81b7-810ab5f35b85" class="">👉 tất cả hệ thống đó = 消防設備工事</p></div><div style="display:contents" dir="auto"><p id="43c2f178-c9bf-83e1-bfe1-0142995f6c9a" class="">🎯 ③ Dấu hiệu đi thi</p></div><div style="display:contents" dir="auto"><p id="dc22f178-c9bf-8388-8ab7-0104259c139d" class="">👉 Nhớ:</p></div><div style="display:contents" dir="auto"><p id="3772f178-c9bf-8240-9d32-81ea026562fa" class="">火災<br/>スプリンクラー<br/>消火</p></div><div style="display:contents" dir="auto"><p id="92b2f178-c9bf-83cd-a4c9-01273c20b08e" class="">➡️ → 消防設備工事</p></div><div style="display:contents" dir="auto"><p id="77a2f178-c9bf-82c0-a71f-017c4c62cfed" class="">📝 ④ Trắc nghiệm (ngắn)<br/>Câu 1</p></div><div style="display:contents" dir="auto"><p id="8702f178-c9bf-8202-b7ab-81f80c4b3958" class="">消防設備工事（しょうぼうせつびこうじ）の目的（もくてき）はどれか？</p></div><div style="display:contents" dir="auto"><p id="5c12f178-c9bf-824b-8037-01f806d81f8a" class="">A. 火災（かさい）から守（まも）る<br/>B. 水を流す<br/>C. 電気を送る</p></div><div style="display:contents" dir="auto"><p id="9e42f178-c9bf-8349-af25-016f95687767" class="">👉 Đáp án: A</p></div><div style="display:contents" dir="auto"><p id="3172f178-c9bf-8210-85f9-01957e1cb592" class="">Câu 2</p></div><div style="display:contents" dir="auto"><p id="a922f178-c9bf-8283-bc80-01745c47e5d9" class="">火災（かさい）時（じ）に水（みず）を出（だ）す設備（せつび）はどれか？</p></div><div style="display:contents" dir="auto"><p id="fb02f178-c9bf-823e-886f-814bf5b7b3ec" class="">A. スプリンクラー<br/>B. クレーン<br/>C. ダンプ</p></div><div style="display:contents" dir="auto"><p id="ebb2f178-c9bf-8292-ae9e-01f05f23c4d4" class="">👉 Đáp án: A</p></div><div style="display:contents" dir="auto"><p id="0eb2f178-c9bf-82d9-858d-017189373c42" class="">Câu 3</p></div><div style="display:contents" dir="auto"><p id="89e2f178-c9bf-82c2-b9e0-818b32d12473" class="">火災（かさい）を検知（けんち）する設備（せつび）はどれか？</p></div><div style="display:contents" dir="auto"><p id="6222f178-c9bf-83d4-9c9c-81cc428122b4" class="">A. 火災受信機（かさいじゅしんき）<br/>B. 配電盤<br/>C. ガス管</p></div><div style="display:contents" dir="auto"><p id="0442f178-c9bf-83ee-b183-018073ae79ce" class="">👉 Đáp án: A</p></div><div style="display:contents" dir="auto"><p id="0582f178-c9bf-83d2-a1a5-01e48cf74f96" class="">消防設備工事	しょうぼうせつびこうじ	Thi công PCCC<br/>火災	かさい	Hỏa hoạn<br/>守る	まもる	Bảo vệ<br/>検知	けんち	Phát hiện<br/>通知	つうち	Thông báo<br/>火災受信機	かさいじゅしんき	Thiết bị báo cháy<br/>スプリンクラー	すぷりんくらー	Đầu phun nước chữa cháy<br/>消火	しょうか	Chữa cháy<br/>消火ポンプ	しょうかぽんぷ	Máy bơm chữa cháy<br/>供給	きょうきゅう	Cung cấp<br/>熱	ねつ	Nhiệt<br/>作動	さどう	Hoạt động</p></div></details></li></ul></div></details></li></ul></div></details></li></ul></div></div></details></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">3.2. Các công việc trong thi công chuyên ngành chính</summary><div class="indented"><div style="display:contents" dir="auto"><ul id="5b32f178-c9bf-8383-a484-81e8e7e771a6" class="toggle"><li><details open=""><summary>3.2.1. Công việc đào lắp </summary></details></li></ul></div><div style="display:contents" dir="auto"><ul id="4fb2f178-c9bf-8391-8cb2-01f1928b4dea" class="toggle"><li><details open=""><summary>3.2.2. Thi công đường hầm khoan kích ngầm</summary></details></li></ul></div><div style="display:contents" dir="auto"><ul id="e5f2f178-c9bf-8324-8dab-0165bc0abadb" class="toggle"><li><details open=""><summary></summary></details></li></ul></div></div></details></div><div style="display:contents" dir="auto"><p id="ea42f178-c9bf-826c-b1a5-019f31545e85" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
